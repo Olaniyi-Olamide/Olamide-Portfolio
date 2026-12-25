@@ -75,7 +75,7 @@ export const ABOUT_HIGHLIGHTS: FactualHighlight[] = [
   {
     id: 'education',
     label: 'Education',
-    value: 'Computer Science student',
+    value: 'B.Sc Computer Science',
     detail: 'University of Ilorin',
   },
   {
@@ -86,16 +86,16 @@ export const ABOUT_HIGHLIGHTS: FactualHighlight[] = [
   },
   {
     id: 'experience',
-    label: 'Placement',
-    value: '12-week SIWES experience',
-    detail: 'Frontend Engineer Intern at Myxellia, Lagos',
+    label: 'Experience',
+    value: 'Frontend Engineer Intern at Myxellia',
+    detail: 'Collaborated with frontend, backend, and QA teams',
   },
 ];
 
 export const ABOUT_PARAGRAPHS: string[] = [
-  'I am a Computer Science student at the University of Ilorin with a strong interest in building clean, responsive and intuitive web interfaces. I enjoy taking ideas and design concepts and turning them into functional experiences that feel calm and straightforward to use.',
+  'I am a Computer Science student with a strong interest in building clean, responsive and intuitive web interfaces. I enjoy taking ideas and design concepts and turning them into functional experiences that feel calm and straightforward to use.',
   'My approach to frontend work focuses on clarity, thoughtful spacing, responsive structure and writing maintainable, reusable code. Whether implementing a layout from Figma, refining an existing interface or collaborating with teammates on a shared codebase, I care about getting the details right.',
-  'Completing a 12-week SIWES placement as a Frontend Engineer Intern at Myxellia in Lagos gave me practical exposure to real-world engineering workflows—from working alongside frontend, backend and QA teammates to shipping improvements through code reviews and version control.',
+  'Working as a Frontend Engineer Intern at Myxellia gave me practical exposure to real-world engineering workflows; from working alongside frontend, backend and QA teammates to shipping improvements through code reviews and version control.',
 ];
 
 export const INTERESTS: string[] = [
