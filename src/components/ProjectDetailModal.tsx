@@ -151,7 +151,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                       {project.kind === 'internship-highlight'
                         ? 'Private company repository'
                         : project.kind === 'website-project'
-                          ? 'Repository link not provided'
+                          ? 'Private repository'
                           : 'Repository link pending'}
                     </span>
                   </span>

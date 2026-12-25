@@ -93,7 +93,7 @@ function ProjectCardFooter({
               {project.kind === 'internship-highlight'
                 ? 'Private repo'
                 : project.kind === 'website-project'
-                  ? 'Repository not provided'
+                  ? 'Private repository'
                   : 'Repo pending'}
             </span>
           </span>

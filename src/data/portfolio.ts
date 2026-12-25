@@ -218,6 +218,100 @@ export const PROJECTS: ProjectItem[] = [
     liveUrl: 'https://thesheltery.com/',
     previewImage: '/Sheltery-Website.jpeg',
   },
+  {
+    id: 'cmn',
+    indexLabel: '06',
+    kind: 'website-project',
+    title: 'ChallengeMeNow',
+    category: 'In Development',
+    period: 'Live Preview',
+    summary:
+      'A timed skill-assessment platform designed to help developers measure and demonstrate their proficiency.',
+    description:
+      'ChallengeMeNow lets users test their knowledge across technology skills through timed, practical challenges. The platform provides granular scoring, identifies weaker areas, and tracks progress over time.',
+    features: [
+      'Timed, practical skill assessments',
+      'Granular scoring to measure proficiency',
+      'Identifies areas for improvement',
+      'Progress tracking across assessments',
+    ],
+    technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Lucide React'],
+    repoUrl: null,
+    liveUrl: 'https://challengemenow.xyz',
+    previewImage: '/cmn.png',
+  },
+  {
+    id: 'todo',
+    indexLabel: '07',
+    kind: 'website-project',
+    title: 'Todo App',
+    category: 'Completed',
+    period: 'Live',
+    summary:
+      'An interactive task manager with a playful interface and light and dark themes.',
+    description:
+      'The Todo App helps users organize daily tasks through a highly interactive experience. It combines task-management tools with a playful authentication flow, custom styling, and a theme toggle.',
+    features: [
+      'Tools for organizing daily tasks',
+      'Light and dark theme toggle',
+      'Interactive authentication flow',
+      'Responsive, custom-styled interface',
+    ],
+    technologies: [
+      'React',
+      'TypeScript',
+      'Tailwind CSS',
+      'Framer Motion',
+      'Lucide React',
+      'Shadcn',
+    ],
+    repoUrl: 'https://github.com/Olaniyi-Olamide/personal-todo-list-app.git',
+    liveUrl: 'https://personaltodolistapp.netlify.app',
+    previewImage: '/Todo.jpg',
+  },
+  {
+    id: 'advice-generator',
+    indexLabel: '08',
+    kind: 'website-project',
+    title: 'Advice Generator App',
+    category: 'Completed',
+    period: 'Live',
+    summary:
+      'A minimalist, responsive app that serves a quick piece of advice at the click of a button.',
+    description:
+      'The Advice Generator presents short advice in a simple interface, offering users a quick dose of inspiration through a focused interaction.',
+    features: [
+      'Generates advice on demand',
+      'Minimal, focused interface',
+      'Responsive layout',
+    ],
+    technologies: ['HTML', 'JavaScript', 'CSS'],
+    repoUrl: 'https://github.com/Olaniyi-Olamide/ADVICE-GENERATOR-APP.git',
+    liveUrl: 'https://advicegeneratorappproject.netlify.app',
+    previewImage: '/advisegenerator.jpg',
+  },
+  {
+    id: 'age-calculator',
+    indexLabel: '09',
+    kind: 'website-project',
+    title: 'Age Calculator App',
+    category: 'Completed',
+    period: 'Live',
+    summary:
+      'A date-of-birth calculator that displays a user’s age in detailed units.',
+    description:
+      'The Age Calculator determines a user’s age from their birthdate, with input validation and a responsive layout. Its results break age down into precise metrics.',
+    features: [
+      'Calculates age from a submitted birthdate',
+      'Validates date input',
+      'Displays age as detailed metrics',
+      'Responsive interface',
+    ],
+    technologies: ['HTML', 'JavaScript', 'CSS'],
+    repoUrl: 'https://github.com/Olaniyi-Olamide/AGE-CALCULATOR.git',
+    liveUrl: 'https://agecalculatorprojectapp.netlify.app',
+    previewImage: '/ageCalculator.jpg',
+  },
 ];
 
 export const SKILL_GROUPS: SkillGroup[] = [
