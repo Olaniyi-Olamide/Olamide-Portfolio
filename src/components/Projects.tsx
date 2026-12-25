@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { ArrowUpRight, ExternalLink, Github } from 'lucide-react';
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { PROJECTS } from '../data/portfolio';
 import { fadeUpVariant, staggerContainerVariant, VIEWPORT_ONCE } from '../lib/motion';
 import type { ProjectItem } from '../types/portfolio';
@@ -129,7 +129,34 @@ function ProjectCardFooter({
 
 export function Projects({ onSelectProject }: ProjectsProps) {
   const [showAllProjects, setShowAllProjects] = useState(false);
+  const toggleButtonRef = useRef<HTMLButtonElement>(null);
+  const collapseButtonTopRef = useRef<number | null>(null);
   const visibleProjects = showAllProjects ? PROJECTS : PROJECTS.slice(0, 3);
+
+  useLayoutEffect(() => {
+    const previousTop = collapseButtonTopRef.current;
+    if (showAllProjects || previousTop === null) return;
+
+    collapseButtonTopRef.current = null;
+    const button = toggleButtonRef.current;
+    if (!button) return;
+
+    const topDelta = button.getBoundingClientRect().top - previousTop;
+    if (Math.abs(topDelta) > 1) {
+      window.scrollBy({ top: topDelta, behavior: 'instant' });
+    }
+  }, [showAllProjects]);
+
+  const toggleProjects = () => {
+    if (showAllProjects) {
+      collapseButtonTopRef.current =
+        toggleButtonRef.current?.getBoundingClientRect().top ?? null;
+      setShowAllProjects(false);
+      return;
+    }
+
+    setShowAllProjects(true);
+  };
 
   return (
     <section
@@ -159,9 +186,11 @@ export function Projects({ onSelectProject }: ProjectsProps) {
           variants={staggerContainerVariant}
           className="mt-14 space-y-8"
         >
-          {visibleProjects.map((project) => (
+          {visibleProjects.map((project, index) => (
             <motion.article
               key={project.id}
+              initial={index < 3 ? undefined : 'visible'}
+              animate={index < 3 ? undefined : 'visible'}
               variants={fadeUpVariant}
               className="group grid grid-cols-1 overflow-hidden rounded-lg border border-[#E5D7C6] bg-[#FFFFFF] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#B58A62] lg:grid-cols-12"
             >
@@ -237,8 +266,9 @@ export function Projects({ onSelectProject }: ProjectsProps) {
         {PROJECTS.length > 3 ? (
           <div className="mt-8 flex justify-center">
             <button
+              ref={toggleButtonRef}
               type="button"
-              onClick={() => setShowAllProjects((isShowingAll) => !isShowingAll)}
+              onClick={toggleProjects}
               className="inline-flex min-h-[42px] items-center justify-center rounded-md border border-[#D8C7B3] px-5 py-2 text-[14px] font-semibold text-[#795033] transition-colors duration-200 hover:border-[#795033] hover:bg-[#EFE5D7] hover:text-[#302016] cursor-pointer"
               aria-expanded={showAllProjects}
             >
