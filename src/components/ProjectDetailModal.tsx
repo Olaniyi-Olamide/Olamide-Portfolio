@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { ExternalLink, Github, Image, X } from 'lucide-react';
+import { ExternalLink, Github, X } from 'lucide-react';
 import { useEffect } from 'react';
 import { modalBackdropVariant, modalPanelVariant } from '../lib/motion';
 import type { ProjectItem } from '../types/portfolio';
@@ -74,25 +74,14 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
               </h3>
             </div>
 
-            {/* Preview Frame */}
             <div
-              className={`mt-6 flex min-h-[170px] flex-col items-center justify-center rounded-md border border-[#E5D7C6] p-6 text-center ${
-                project.previewStyle === 'grid'
-                  ? 'preview-blueprint-grid'
-                  : project.previewStyle === 'dots'
-                    ? 'preview-blueprint-dots'
-                    : 'bg-[#EFE5D7]'
-              }`}
+              className="mt-6 aspect-video overflow-hidden rounded-md border border-[#E5D7C6] bg-[#EFE5D7]"
             >
-              <span className="mb-2.5 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#D8C7B3] bg-[#FFFFFF] text-[#795033]">
-                <Image className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
-              </span>
-              <p className="font-[family-name:var(--font-heading)] text-[14px] font-semibold text-[#302016]">
-                {project.previewLabel}
-              </p>
-              <p className="mt-1 max-w-[42ch] text-[12.5px] leading-[1.55] text-[#665448]">
-                {project.previewCaption}
-              </p>
+              <img
+                src={project.previewImage}
+                alt={`Screenshot of ${project.title}`}
+                className="h-full w-full object-contain"
+              />
             </div>
 
             <div className="mt-6 space-y-6">
@@ -161,7 +150,9 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                     <span>
                       {project.kind === 'internship-highlight'
                         ? 'Private company repository'
-                        : 'Repository link pending'}
+                        : project.kind === 'website-project'
+                          ? 'Repository link not provided'
+                          : 'Repository link pending'}
                     </span>
                   </span>
                 )}
@@ -183,7 +174,9 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                     <span>
                       {project.kind === 'internship-highlight'
                         ? 'Internal product'
-                        : 'Live demo pending'}
+                        : project.kind === 'website-project'
+                          ? 'Live demo not provided'
+                          : 'Live demo pending'}
                     </span>
                   </span>
                 )}

@@ -23,7 +23,7 @@ export interface FactualHighlight {
 export interface ProjectItem {
   id: string;
   indexLabel: string;
-  kind: 'internship-highlight' | 'placeholder';
+  kind: 'internship-highlight' | 'placeholder' | 'website-project';
   title: string;
   category: string;
   period: string;
@@ -35,9 +35,7 @@ export interface ProjectItem {
   repoUrl: string | null;
   /** Leave null until actual live demo URL is provided */
   liveUrl: string | null;
-  previewStyle: 'editorial' | 'grid' | 'dots' | 'minimal';
-  previewLabel: string;
-  previewCaption: string;
+  previewImage: string;
 }
 
 export interface SkillGroup {
