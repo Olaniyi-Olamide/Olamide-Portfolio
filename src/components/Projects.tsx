@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { ArrowUpRight, ExternalLink, Github } from 'lucide-react';
+import { useState } from 'react';
 import { PROJECTS } from '../data/portfolio';
 import { fadeUpVariant, staggerContainerVariant, VIEWPORT_ONCE } from '../lib/motion';
 import type { ProjectItem } from '../types/portfolio';
@@ -127,6 +128,9 @@ function ProjectCardFooter({
 }
 
 export function Projects({ onSelectProject }: ProjectsProps) {
+  const [showAllProjects, setShowAllProjects] = useState(false);
+  const visibleProjects = showAllProjects ? PROJECTS : PROJECTS.slice(0, 3);
+
   return (
     <section
       id="projects"
@@ -155,7 +159,7 @@ export function Projects({ onSelectProject }: ProjectsProps) {
           variants={staggerContainerVariant}
           className="mt-14 space-y-8"
         >
-          {PROJECTS.map((project) => (
+          {visibleProjects.map((project) => (
             <motion.article
               key={project.id}
               variants={fadeUpVariant}
@@ -185,12 +189,12 @@ export function Projects({ onSelectProject }: ProjectsProps) {
                       {project.title}
                     </button>
                   </h3>
-                  <p className="mt-3 max-w-[60ch] text-[15px] leading-[1.68] text-[#665448]">
+                  <p className="mt-3 line-clamp-2 max-w-[60ch] text-[15px] leading-[1.68] text-[#665448]">
                     {project.summary}
                   </p>
 
                   <ul className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                    {project.features.map((feature) => (
+                    {project.features.slice(0, 2).map((feature) => (
                       <li
                         key={feature}
                         className="flex items-start gap-2.5 text-[13.5px] leading-[1.55] text-[#665448]"
@@ -199,9 +203,21 @@ export function Projects({ onSelectProject }: ProjectsProps) {
                           aria-hidden="true"
                           className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#795033]"
                         />
-                        <span>{feature}</span>
+                        <span className="line-clamp-2">{feature}</span>
                       </li>
                     ))}
+                    {project.features.length > 2 ? (
+                      <li>
+                        <button
+                          type="button"
+                          onClick={() => onSelectProject(project)}
+                          className="text-[12.5px] font-medium text-[#795033] transition-colors hover:text-[#302016] cursor-pointer"
+                          aria-label={`View all ${project.features.length} features for ${project.title}`}
+                        >
+                          +{project.features.length - 2} more features
+                        </button>
+                      </li>
+                    ) : null}
                   </ul>
 
                   <div className="mt-5">
@@ -217,6 +233,21 @@ export function Projects({ onSelectProject }: ProjectsProps) {
             </motion.article>
           ))}
         </motion.div>
+
+        {PROJECTS.length > 3 ? (
+          <div className="mt-8 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAllProjects((isShowingAll) => !isShowingAll)}
+              className="inline-flex min-h-[42px] items-center justify-center rounded-md border border-[#D8C7B3] px-5 py-2 text-[13.5px] font-semibold text-[#795033] transition-colors duration-200 hover:border-[#795033] hover:bg-[#EFE5D7] hover:text-[#302016] cursor-pointer"
+              aria-expanded={showAllProjects}
+            >
+              {showAllProjects
+                ? 'Show fewer projects'
+                : 'Show all projects'}
+            </button>
+          </div>
+        ) : null}
       </div>
     </section>
   );
