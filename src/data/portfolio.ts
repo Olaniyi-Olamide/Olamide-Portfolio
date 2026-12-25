@@ -108,6 +108,50 @@ export const INTERESTS: string[] = [
 ];
 
 export const PROJECTS: ProjectItem[] = [
+    {
+    id: 'myxellia-platform',
+    indexLabel: '02',
+    kind: 'website-project',
+    title: 'Myxellia — Official Website',
+    category: 'Product Website',
+    period: 'Live',
+    summary:
+      'Official Website for Myxellia’s digital infrastructure for property developers and real-estate businesses.',
+    description:
+      'The site explains how Myxellia supports real-estate operations, including customer onboarding, subscriptions, payments, allocations, realtor management, and branded apps. Product articles, customer stories, partner information, and FAQs help visitors explore the platform.',
+    features: [
+      'Product information for real-estate development workflows',
+      'Articles covering onboarding, payments, and branded apps',
+      'Customer success stories and partner showcases',
+      'FAQs about integrations and platform setup',
+    ],
+    technologies: ['Next.js', 'React', 'Chakra UI', 'Framer Motion', 'TypeScript'],
+    repoUrl: null,
+    liveUrl: 'https://new-myxellia-l6j5l6556-matador.vercel.app/',
+    previewImage: '/Myxellia-Website.jpeg',
+  },
+   {
+    id: 'matador-reception',
+    indexLabel: '04',
+    kind: 'website-project',
+    title: 'Veerge Reception',
+    category: 'Visitor Experience',
+    period: 'Live',
+    summary:
+      'A digital front-desk portal for visitors to check in at Matador Trust, notify their contact, and check out when leaving.',
+    description:
+      'The branded reception experience greets visitors and starts a three-step check-in flow using a phone number and first and last name, with email optional. A separate check-out action supports visitors as they leave.',
+    features: [
+      'Three-step visitor check-in flow',
+      'Collects visitor phone number and name, with optional email',
+      'Lets arriving visitors notify the appropriate contact',
+      'Provides a separate check-out action',
+    ],
+    technologies: ['Next.js', 'React', 'Chakra UI', 'TypeScript'],
+    repoUrl: null,
+    liveUrl: 'https://reception-matador-dev.6787878.com/',
+    previewImage: '/Veerge-Reception.jpeg',
+  },
   {
     id: 'sheltery-homecoming',
     indexLabel: '01',
@@ -125,32 +169,10 @@ export const PROJECTS: ProjectItem[] = [
       'Event schedule, venue details, and attendee information',
       'Property marketplace and post-event purchase incentives',
     ],
-    technologies: ['Next.js', 'React', 'Chakra UI', 'Framer Motion'],
+    technologies: ['Next.js', 'React', 'Chakra UI', 'Framer Motion', 'TypeScript'],
     repoUrl: null,
     liveUrl: 'https://client-events-five.vercel.app/',
     previewImage: '/Homecoming-Website.jpeg',
-  },
-  {
-    id: 'myxellia-platform',
-    indexLabel: '02',
-    kind: 'website-project',
-    title: 'Myxellia — Official Website',
-    category: 'Product Website',
-    period: 'Live',
-    summary:
-      'Official Website for Myxellia’s digital infrastructure for property developers and real-estate businesses.',
-    description:
-      'The site explains how Myxellia supports real-estate operations, including customer onboarding, subscriptions, payments, allocations, realtor management, and branded apps. Product articles, customer stories, partner information, and FAQs help visitors explore the platform.',
-    features: [
-      'Product information for real-estate development workflows',
-      'Articles covering onboarding, payments, and branded apps',
-      'Customer success stories and partner showcases',
-      'FAQs about integrations and platform setup',
-    ],
-    technologies: ['Next.js', 'React', 'Chakra UI', 'Framer Motion'],
-    repoUrl: null,
-    liveUrl: 'https://new-myxellia-l6j5l6556-matador.vercel.app/',
-    previewImage: '/Myxellia-Website.jpeg',
   },
   {
     id: 'core-thirteen',
@@ -169,32 +191,32 @@ export const PROJECTS: ProjectItem[] = [
       'Company values and leadership insights',
       'Calls to explore projects and get started',
     ],
-    technologies: ['Next.js', 'React', 'Chakra UI', 'Framer Motion'],
+    technologies: ['Next.js', 'React', 'Chakra UI', 'Framer Motion', 'TypeScript'],
     repoUrl: null,
     liveUrl: 'https://www.corethirteen.com/',
     previewImage: '/Core13.jpeg',
   },
   {
-    id: 'matador-reception',
-    indexLabel: '04',
+    id: 'sheltery-website',
+    indexLabel: '05',
     kind: 'website-project',
-    title: 'Veerge Reception',
-    category: 'Visitor Experience',
+    title: 'The Sheltery — Official Website',
+    category: 'Real Estate Website',
     period: 'Live',
     summary:
-      'A digital front-desk portal for visitors to check in at Matador Trust, notify their contact, and check out when leaving.',
+      'A real-estate website helping buyers and renters explore premium homes, land, and off-plan properties and connect with advisors.',
     description:
-      'The branded reception experience greets visitors and starts a three-step check-in flow using a phone number and first and last name, with email optional. A separate check-out action supports visitors as they leave.',
+      'The site introduces The Sheltery’s property services through an interactive homepage and property discovery organized by need and location. Visitors can review availability, ask about private viewings, pricing, and financing, and explore client wins and realtor information.',
     features: [
-      'Three-step visitor check-in flow',
-      'Collects visitor phone number and name, with optional email',
-      'Lets arriving visitors notify the appropriate contact',
-      'Provides a separate check-out action',
+      'Property discovery organized by need and location',
+      'Listings with property location and availability details',
+      'Advisor inquiries for viewings, pricing, and financing',
+      'Sections for client wins, realtors, and company information',
     ],
-    technologies: ['Next.js', 'React', 'Chakra UI'],
+    technologies: ['Next.js', 'React', 'JavaScript', 'Chakra UI'],
     repoUrl: null,
-    liveUrl: 'https://reception-matador-dev.6787878.com/',
-    previewImage: '/Veerge-Reception.jpeg',
+    liveUrl: 'https://thesheltery.com/',
+    previewImage: '/Sheltery-Website.jpeg',
   },
 ];
 
