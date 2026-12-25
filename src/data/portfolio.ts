@@ -112,13 +112,13 @@ export const PROJECTS: ProjectItem[] = [
     id: 'myxellia-platform',
     indexLabel: '01',
     kind: 'website-project',
-    title: 'Myxellia — Official Website',
-    category: 'Product Website',
+    title: 'Myxellia — Official Website Redesign',
+    category: 'In Development',
     period: 'Live',
     summary:
       'Official Website for Myxellia’s digital infrastructure for property developers and real-estate businesses.',
     description:
-      'The site explains how Myxellia supports real-estate operations, including customer onboarding, subscriptions, payments, allocations, realtor management, and branded apps. Product articles, customer stories, partner information, and FAQs help visitors explore the platform.',
+      'The official Myxellia website explaining how Myxellia supports real-estate operations, including customer onboarding, subscriptions, payments, allocations, realtor management, and branded apps. Product articles, customer stories, partner information, and FAQs help visitors explore the platform.',
     features: [
       'Product information for real-estate development workflows',
       'Articles covering onboarding, payments, and branded apps',
