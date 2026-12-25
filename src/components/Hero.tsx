@@ -1,59 +1,12 @@
 import { motion } from 'framer-motion';
-import { ArrowDownRight, ImagePlus, RotateCcw } from 'lucide-react';
-import { type ChangeEvent, useEffect, useRef, useState } from 'react';
+import { ArrowDownRight } from 'lucide-react';
 import { PROFILE, SOCIAL_LINKS } from '../data/portfolio';
 import { EASE_SETTLE, heroItemVariant } from '../lib/motion';
 import { ActionLink } from './ui/ActionButton';
-import { OAMonogram } from './ui/OAMonogram';
 import { ScriptAccent } from './ui/ScriptAccent';
 import { SocialIcon } from './ui/SocialIcon';
 
 export function Hero() {
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
-  const [uploadError, setUploadError] = useState<string | null>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    return () => {
-      if (previewUrl) {
-        URL.revokeObjectURL(previewUrl);
-      }
-    };
-  }, [previewUrl]);
-
-  const handlePhotoSelect = (event: ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (!file) return;
-
-    if (!file.type.startsWith('image/')) {
-      setUploadError('Please choose a valid image file (JPG, PNG, or WebP).');
-      event.target.value = '';
-      return;
-    }
-
-    setUploadError(null);
-    if (previewUrl) {
-      URL.revokeObjectURL(previewUrl);
-    }
-    const nextUrl = URL.createObjectURL(file);
-    setPreviewUrl(nextUrl);
-  };
-
-  const handleClearPhoto = () => {
-    if (previewUrl) {
-      URL.revokeObjectURL(previewUrl);
-    }
-    setPreviewUrl(null);
-    setUploadError(null);
-    if (fileInputRef.current) {
-      fileInputRef.current.value = '';
-    }
-  };
-
-  const triggerPicker = () => {
-    fileInputRef.current?.click();
-  };
-
   return (
     <section
       id="home"
@@ -159,7 +112,7 @@ export function Hero() {
           </motion.div>
         </div>
 
-        {/* Right Column: Editorial Portrait Frame Placeholder + Local Preview */}
+        {/* Right Column: Editorial Portrait Frame */}
         <motion.div
           initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -188,63 +141,12 @@ export function Hero() {
 
             {/* Primary Circular Portrait Area */}
             <div className="relative flex h-[78%] w-[78%] flex-col items-center justify-center overflow-hidden rounded-full border border-[#D8C7B3] bg-[#EFE5D7]">
-              {previewUrl ? (
-                <img
-                  src={previewUrl}
-                  alt={`Portrait preview of ${PROFILE.fullName}`}
-                  className="h-full w-full object-cover object-top"
-                  referrerPolicy="no-referrer"
-                />
-              ) : (
-                <div className="flex flex-col items-center justify-center px-6 text-center">
-                  <OAMonogram size="lg" className="mb-4 border-[#D8C7B3] bg-[#FFFFFF]" />
-                  <p className="font-[family-name:var(--font-heading)] text-[14px] font-semibold text-[#302016]">
-                    {PROFILE.fullName}
-                  </p>
-                  <p className="mt-1 text-[12.5px] leading-[1.5] text-[#665448]">
-                    Portrait placeholder — replace with your photo
-                  </p>
-                </div>
-              )}
+              <img
+                src="/my-img.png"
+                alt={`Portrait of ${PROFILE.fullName}`}
+                className="h-full w-full object-cover object-top"
+              />
             </div>
-          </div>
-
-          {/* Discreet Client-Side Photo Preview Control */}
-          <div className="mt-5 flex w-full max-w-[330px] flex-col items-center gap-2 sm:max-w-[380px] lg:max-w-[400px]">
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="image/*"
-              onChange={handlePhotoSelect}
-              className="sr-only"
-              aria-label="Preview your own portrait photograph locally"
-            />
-            <div className="flex flex-wrap items-center justify-center gap-2.5">
-              <button
-                type="button"
-                onClick={triggerPicker}
-                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-md border border-[#E5D7C6] bg-[#FFFFFF]/70 px-3.5 py-1.5 text-[12.5px] font-medium text-[#302016] transition-colors duration-200 hover:border-[#795033] hover:text-[#795033] cursor-pointer whitespace-nowrap"
-              >
-                <ImagePlus className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
-                <span>{previewUrl ? 'Change preview photo' : 'Preview your photo'}</span>
-              </button>
-
-              {previewUrl ? (
-                <button
-                  type="button"
-                  onClick={handleClearPhoto}
-                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-md px-3 py-1.5 text-[12.5px] font-medium text-[#665448] transition-colors duration-200 hover:text-[#795033] cursor-pointer whitespace-nowrap"
-                >
-                  <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
-                  <span>Reset</span>
-                </button>
-              ) : null}
-            </div>
-            <p className="text-center text-[11.5px] text-[#665448]">
-              {uploadError
-                ? uploadError
-                : 'Local browser preview only — nothing is uploaded.'}
-            </p>
           </div>
         </motion.div>
       </div>
