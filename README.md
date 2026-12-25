@@ -1,90 +1,122 @@
-# Olaniyi Olamide — Personal Portfolio
+# Olaniyi Olamide — Frontend Developer Portfolio
 
-A polished, minimal and responsive personal portfolio website built with **Next.js 14 (App Router)**, **React**, **TypeScript**, **Tailwind CSS**, **Chakra UI**, **Framer Motion**, and **Lucide React**.
+A responsive single-page portfolio for Olaniyi Olamide, a Frontend Developer and Computer Science student at the University of Ilorin. The site presents his profile, selected projects, technical skills, experience, interests, and contact information.
 
----
+## Tech Stack
 
-## Visual Identity & Design System
+- React 19
+- TypeScript
+- Vite 8
+- Tailwind CSS 4
+- Framer Motion
+- Lucide React
+- Google Fonts: Plus Jakarta Sans, Inter, and Allura
 
-- **Primary Background:** `#F8F3EA` (Warm cream)
-- **Secondary Background:** `#EFE5D7` (Subtle distinction for sections)
-- **Primary Text:** `#302016` (Deep warm ink)
-- **Secondary Text:** `#665448` (Soft cocoa)
-- **Chocolate Accent:** `#795033` (Buttons, highlights, badges, Allura script)
-- **Muted Caramel:** `#B58A62` (Accent borders, dividers, subtle dots)
-- **Borders:** `#E5D7C6` (Clean hairline borders)
+## Features
 
-### Typography Hierarchy
+- Responsive navigation with mobile menu and active-section tracking
+- Project gallery with detailed project modals
+- Skills and experience sections
+- Personal principles and interests
+- Direct email and social links
+- Reduced-motion support and keyboard-accessible interactions
+- Cream-and-chocolate editorial design system
+- SEO metadata and structured Person data
 
-1. **Plus Jakarta Sans** (`--font-jakarta`) — Main headings, section titles, hero headline, page headers.
-2. **Inter** (`--font-inter`) — Body text, navigation, buttons, labels, project descriptions.
-3. **Allura** (`--font-allura`) — Selectively applied **only** to the 5 requested expressive phrases in chocolate brown (`#795033`):
-   - Hero: *"Hello, I'm Olaniyi."*
-   - About: *"Beyond the code."*
-   - Projects: *"Selected work."*
-   - Experience: *"My journey."*
-   - Contact: *"Let's create something meaningful."*
+## Getting Started
 
----
+### Prerequisites
+
+- Node.js 20 or newer
+- npm
+
+### Installation
+
+```bash
+npm install
+```
+
+### Development
+
+```bash
+npm run dev
+```
+
+The development server runs at `http://localhost:3000`.
+
+### Production
+
+```bash
+npm run build
+npm run preview
+```
+
+`npm run build` creates the production bundle in `dist/`. `npm run preview` serves the built application locally.
+
+## Available Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite development server on port 3000 |
+| `npm run build` | Create a production build in `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run TypeScript validation with `tsc --noEmit` |
+| `npm run clean` | Remove `dist/` and `server.js` |
 
 ## Project Structure
 
-```
-portfolio/
-├── app/
-│   ├── globals.css         # Cream & chocolate design tokens, typography rules
-│   ├── layout.tsx          # Google fonts (Jakarta, Inter, Allura), SEO metadata
-│   ├── page.tsx            # Single-page layout integrating all sections
-│   └── providers.tsx       # Chakra UI + Emotion cache provider for Next App Router
-├── components/
-│   ├── About.tsx           # Story, problem-solving mindset & 3 factual highlights
-│   ├── Contact.tsx         # Direct email, copyable address, active social links
-│   ├── Experience.tsx      # 12-week SIWES at Myxellia (Property Tech, Lagos)
-│   ├── Footer.tsx          # Monogram, copyright with dynamic year, social links
-│   ├── Hero.tsx            # Split layout, OA monogram, portrait placeholder, CTAs
-│   ├── Navbar.tsx          # Sticky bar, active section spy, mobile drawer
-│   ├── ProjectCard.tsx     # Reusable showcase card with tech badges & links
-│   ├── Projects.tsx        # Centralized project grid with placeholder notice
-│   ├── Reveal.tsx          # Framer Motion fade-up wrapper with reduced-motion support
-│   ├── SectionHeading.tsx  # Allura cursive highlight + Plus Jakarta Sans heading
-│   ├── Skills.tsx          # 4 categorized toolkits (Core, Styling, Data, Tools)
-│   └── Values.tsx          # "How I work" — continuous learning, collaboration
-├── data/
-│   ├── experience.ts       # Factual SIWES role, duration, responsibilities
-│   ├── projects.ts         # Centralized project data structure (easy to edit)
-│   ├── skills.ts           # Grouped technical proficiencies
-│   └── socials.ts          # Email and social media profiles
-├── lib/
-│   ├── motion.ts           # Shared Framer Motion variants
-│   └── theme.ts            # Chakra UI theme aligned with Tailwind tokens
-└── public/
-    ├── favicon.svg         # OA monogram favicon
-    ├── og-image.svg        # 1200x630 OpenGraph preview card
-    └── portrait-placeholder.svg # Clean placeholder ready for real photo
+```text
+.
+├── public/                 # Project images and static assets
+├── src/
+│   ├── components/
+│   │   ├── ui/             # Reusable UI components
+│   │   ├── About.tsx
+│   │   ├── BeyondTheCode.tsx
+│   │   ├── Contact.tsx
+│   │   ├── Experience.tsx
+│   │   ├── Hero.tsx
+│   │   ├── Navbar.tsx
+│   │   ├── ProjectDetailModal.tsx
+│   │   ├── Projects.tsx
+│   │   └── Skills.tsx
+│   ├── data/
+│   │   └── portfolio.ts    # Profile, navigation, projects, skills, experience, and social data
+│   ├── lib/
+│   │   └── motion.ts       # Shared animation configuration
+│   ├── types/
+│   │   └── portfolio.ts    # Portfolio data types
+│   ├── App.tsx
+│   ├── index.css
+│   └── main.tsx
+├── index.html
+├── package.json
+├── tsconfig.json
+└── vite.config.ts
 ```
 
----
+## Customization
 
-## How to Customize
+Portfolio content is centralized in [`src/data/portfolio.ts`](src/data/portfolio.ts):
 
-### 1. Add Your Photograph
-Drop your photo into `/public/portrait.jpg`, then in `components/Hero.tsx` update:
-```tsx
-src="/portrait.jpg"
-```
+- Update profile details in `PROFILE`
+- Update navigation in `NAV_ITEMS`
+- Update social and email links in `SOCIAL_LINKS`
+- Add or edit projects in `PROJECTS`
+- Add or edit skills in `SKILL_GROUPS`
+- Add or edit work experience in `EXPERENCES`
+- Update personal principles in `PRINCIPLES`
 
-### 2. Add Real Projects
-Open `data/projects.ts` and replace the placeholder items with your real project names, descriptions, GitHub repos, and live demo links.
+Project preview images live in [`public/`](public/). Add a new image there and reference it with a root-relative path, such as `/project-name.png`, in the project data.
 
-### 3. Update Social Links & Email
-Open `data/socials.ts` and set your actual GitHub, LinkedIn, X handles, and personal email.
+Global styles and design tokens are in [`src/index.css`](src/index.css). Page metadata and schema data are in [`index.html`](index.html).
 
----
+## Deployment
 
-## Commands
+Build the site and deploy the generated `dist/` directory to a static hosting provider such as Netlify, Vercel, or GitHub Pages.
 
 ```bash
-npm run dev    # Start local development server on port 3000
-npm run build  # Production build (TypeScript validation + static generation)
-npm run start  # Start production server
+npm run build
 ```
+
+The Vite configuration includes React and Tailwind CSS plugins and supports host and HMR settings for local development.
