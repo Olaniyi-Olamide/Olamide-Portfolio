@@ -70,7 +70,7 @@ function ProjectCardFooter({
           {project.kind === 'internship-highlight'
             ? 'Read highlights'
             : project.kind === 'website-project'
-              ? 'View project details'
+              ? 'See my contributions'
               : 'Inspect slot details'}
         </span>
         <ArrowUpRight className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />

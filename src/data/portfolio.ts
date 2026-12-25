@@ -180,7 +180,7 @@ export const PROJECTS: ProjectItem[] = [
     indexLabel: '04',
     kind: 'website-project',
     title: 'Core 13 — Official Website',
-    category: 'Corporate Website',
+    category: 'Real Estate Website',
     period: 'Live',
     summary:
       'A corporate website showcasing Core 13’s residential developments, property projects, and company information.',
