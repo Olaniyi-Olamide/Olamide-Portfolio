@@ -58,9 +58,6 @@ export function Footer() {
           <p>
             &copy; {currentYear} {PROFILE.fullName}. All rights reserved.
           </p>
-          <p>
-            {PROFILE.degree} · {PROFILE.institution}
-          </p>
         </div>
       </div>
     </footer>

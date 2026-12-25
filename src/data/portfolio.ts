@@ -239,11 +239,11 @@ export const EXPERIENCES: ExperienceItem[] = [
     id: 'myxellia',
     company: 'Myxellia',
     role: 'Frontend Engineer Intern',
-    duration: '12 weeks',
+    duration: '',
     industry: 'Property Technology',
     location: 'Lagos, Nigeria',
     summary:
-      'Completed a 12-week SIWES placement working inside an existing frontend codebase alongside product, backend and QA teammates to deliver responsive interfaces and maintainable improvements.',
+      'During my internship, I worked within an existing frontend codebase, collaborating with product, backend and QA teammates to deliver responsive interfaces and maintainable improvements.',
     responsibilities: [
       'Working within an existing frontend codebase.',
       'Implementing designs from Figma.',
@@ -256,6 +256,27 @@ export const EXPERIENCES: ExperienceItem[] = [
       'Creating pull requests and responding to code reviews.',
       'Collaborating with frontend, backend and QA team members.',
       'Fixing UI issues and improving existing features.',
+    ],
+  },
+   {
+    id: 'ChallengeMeNow',
+    company: 'ChallengeMeNow',
+    role: 'Frontend Developer',
+    duration: '',
+    industry: 'Education Technology',
+    location: 'Ilorin, Nigeria',
+    summary:
+      'Frontend Developer at ChallengeMeNow, contributing to the development of responsive and interactive web interfaces.',
+    responsibilities: [
+  "Developed reusable and maintainable UI components.",
+  "Built quiz pages and interactive quiz interfaces.",
+  "Developed score pages for displaying quiz results.",
+  "Implemented responsive layouts across different screen sizes.",
+  "Used TypeScript to write structured and type-safe code.",
+  "Styled application interfaces using Tailwind CSS.",
+  "Implemented animations and interactive transitions with Framer Motion.",
+  "Integrated components into the existing application architecture.",
+  "Worked on improving user experience and interface consistency.",
     ],
   },
 ];

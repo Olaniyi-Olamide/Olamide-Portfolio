@@ -38,7 +38,7 @@ export function Experience() {
               {/* Left Timeline Metadata Column */}
               <div className="lg:col-span-4">
                 <p className="text-[12px] font-semibold tracking-[0.14em] uppercase text-[#795033]">
-                  SIWES Placement · {experience.duration}
+                  {experience.duration}
                 </p>
                 <h3 className="mt-2 text-[1.6rem] font-semibold tracking-[-0.02em] text-[#302016]">
                   {experience.company}
