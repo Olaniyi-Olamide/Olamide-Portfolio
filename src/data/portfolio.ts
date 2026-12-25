@@ -345,6 +345,7 @@ export const EXPERIENCES: ExperienceItem[] = [
   {
     id: 'myxellia',
     company: 'Myxellia',
+    companyUrl: 'https://www.myxellia.io/',
     role: 'Frontend Engineer Intern',
     duration: '',
     industry: 'Property Technology',
@@ -368,6 +369,7 @@ export const EXPERIENCES: ExperienceItem[] = [
    {
     id: 'ChallengeMeNow',
     company: 'ChallengeMeNow',
+    companyUrl: 'https://www.challengemenow.xyz/',
     role: 'Frontend Developer',
     duration: '',
     industry: 'Education Technology',

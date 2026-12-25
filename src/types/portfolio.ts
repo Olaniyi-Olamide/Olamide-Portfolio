@@ -48,6 +48,7 @@ export interface SkillGroup {
 export interface ExperienceItem {
   id: string;
   company: string;
+  companyUrl: string;
   role: string;
   duration: string;
   industry: string;

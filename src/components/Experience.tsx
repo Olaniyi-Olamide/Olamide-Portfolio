@@ -41,7 +41,15 @@ export function Experience() {
                   {experience.duration}
                 </p>
                 <h3 className="mt-2 text-[1.65rem] font-semibold tracking-[-0.02em] text-[#302016]">
-                  {experience.company}
+                  <a
+                    href={experience.companyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline decoration-transparent underline-offset-4 transition-colors hover:text-[#795033] hover:decoration-[#B58A62] focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#795033] focus-visible:decoration-[#B58A62]"
+                    aria-label={`${experience.company} official website (opens in a new tab)`}
+                  >
+                    {experience.company}
+                  </a>
                 </h3>
                 <p className="mt-1 text-[15.5px] font-medium text-[#302016]">
                   {experience.role}
