@@ -120,7 +120,7 @@ export function Contact() {
             {SOCIAL_LINKS.map((link) => {
               const content = (
                 <div className="flex flex-col items-center text-center">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E5D7C6] bg-[#FFFFFF] text-[#795033] transition-colors duration-200 group-hover:border-[#795033]">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E5D7C6] bg-[#FFFFFF] text-[#795033] transition-colors duration-200 group-hover:border-[#795033] group-hover:text-[#302016]">
                     <SocialIcon id={link.id} className="h-4 w-4" />
                   </span>
                   <span className="mt-3 text-[14px] font-semibold text-[#302016]">

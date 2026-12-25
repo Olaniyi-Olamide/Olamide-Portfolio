@@ -7,13 +7,15 @@ interface SocialIconProps {
 }
 
 export function SocialIcon({ id, className = 'h-4 w-4' }: SocialIconProps) {
+  const iconClassName = `${className} transition-transform duration-200 motion-safe:group-hover:scale-110`;
+
   switch (id) {
     case 'email':
-      return <Mail className={className} strokeWidth={1.75} aria-hidden="true" />;
+      return <Mail className={iconClassName} strokeWidth={1.75} aria-hidden="true" />;
     case 'github':
-      return <Github className={className} strokeWidth={1.75} aria-hidden="true" />;
+      return <Github className={iconClassName} strokeWidth={1.75} aria-hidden="true" />;
     case 'linkedin':
-      return <Linkedin className={className} strokeWidth={1.75} aria-hidden="true" />;
+      return <Linkedin className={iconClassName} strokeWidth={1.75} aria-hidden="true" />;
     case 'x':
       return (
         <svg
@@ -23,7 +25,7 @@ export function SocialIcon({ id, className = 'h-4 w-4' }: SocialIconProps) {
           strokeWidth="1.75"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className={className}
+          className={iconClassName}
           aria-hidden="true"
         >
           <path d="M4 4l16 16" />

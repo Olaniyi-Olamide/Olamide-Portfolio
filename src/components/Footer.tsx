@@ -36,7 +36,7 @@ export function Footer() {
                   target={link.id === 'email' ? undefined : '_blank'}
                   rel={link.id === 'email' ? undefined : 'noopener noreferrer'}
                   aria-label={link.label}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#D8C7B3] bg-[#F8F3EA] text-[#302016] transition-colors duration-200 hover:border-[#795033] hover:text-[#795033]"
+                  className="group inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#D8C7B3] bg-[#F8F3EA] text-[#302016] transition-colors duration-200 hover:border-[#795033] hover:text-[#795033]"
                 >
                   <SocialIcon id={link.id} className="h-4 w-4" />
                 </a>

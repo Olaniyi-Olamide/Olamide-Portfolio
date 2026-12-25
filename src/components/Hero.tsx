@@ -89,9 +89,9 @@ export function Hero() {
                     href={link.url}
                     target={link.id === 'email' ? undefined : '_blank'}
                     rel={link.id === 'email' ? undefined : 'noopener noreferrer'}
-                    className="inline-flex min-h-[36px] items-center gap-2 text-[13.5px] font-medium text-[#302016] transition-colors duration-200 hover:text-[#795033] whitespace-nowrap shrink-0"
+                    className="group inline-flex min-h-[36px] items-center gap-2 text-[13.5px] font-medium text-[#302016] transition-colors duration-200 hover:text-[#795033] whitespace-nowrap shrink-0"
                   >
-                    <SocialIcon id={link.id} className="h-4 w-4 text-[#795033]" />
+                    <SocialIcon id={link.id} className="h-4 w-4" />
                     <span>{link.label}</span>
                   </a>
                 );
