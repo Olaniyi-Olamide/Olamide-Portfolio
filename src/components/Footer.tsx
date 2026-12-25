@@ -18,10 +18,10 @@ export function Footer() {
               <OAMonogram size="sm" />
             </a>
             <div>
-              <p className="font-[family-name:var(--font-heading)] text-[15px] font-semibold text-[#302016]">
+              <p className="font-[family-name:var(--font-heading)] text-[15.5px] font-semibold text-[#302016]">
                 {PROFILE.fullName}
               </p>
-              <p className="mt-0.5 text-[13.5px] text-[#665448]">
+              <p className="mt-0.5 text-[14px] text-[#665448]">
                 {PROFILE.footerDescriptor}
               </p>
             </div>
@@ -54,7 +54,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col gap-2 border-t border-[#DECDB8] pt-6 text-[13px] text-[#665448] sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-2 border-t border-[#DECDB8] pt-6 text-[13.5px] text-[#665448] sm:flex-row sm:items-center sm:justify-between">
           <p>
             &copy; {currentYear} {PROFILE.fullName}. All rights reserved.
           </p>

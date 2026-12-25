@@ -7,9 +7,9 @@ interface ScriptAccentProps {
 }
 
 const SIZE_CLASSES: Record<NonNullable<ScriptAccentProps['size']>, string> = {
-  hero: 'text-[2.35rem] sm:text-[2.85rem] lg:text-[3.35rem]',
-  section: 'text-[2.15rem] sm:text-[2.55rem] lg:text-[2.85rem]',
-  contact: 'text-[2.5rem] sm:text-[3.25rem] lg:text-[4rem]',
+  hero: 'text-[2.525rem] sm:text-[3.025rem] lg:text-[3.525rem]',
+  section: 'text-[2.325rem] sm:text-[2.725rem] lg:text-[3.025rem]',
+  contact: 'text-[2.675rem] sm:text-[3.425rem] lg:text-[4.225rem]',
 };
 
 /**

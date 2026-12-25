@@ -62,12 +62,12 @@ export function Skills() {
                 <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[#DECDB8] bg-[#F8F3EA]">
                   <SkillCategoryIcon id={group.id} />
                 </span>
-                <h3 className="text-[1.2rem] font-semibold tracking-[-0.015em] text-[#302016]">
+                <h3 className="text-[1.25rem] font-semibold tracking-[-0.015em] text-[#302016]">
                   {group.category}
                 </h3>
               </div>
 
-              <p className="mt-3 max-w-[50ch] text-[14.5px] leading-[1.65] text-[#665448]">
+              <p className="mt-3 max-w-[50ch] text-[15px] leading-[1.65] text-[#665448]">
                 {group.description}
               </p>
 
@@ -76,7 +76,7 @@ export function Skills() {
                 {group.items.map((skill) => (
                   <li
                     key={skill}
-                    className="flex items-center gap-2 text-[14.5px] font-medium text-[#302016]"
+                    className="flex items-center gap-2 text-[15px] font-medium text-[#302016]"
                   >
                     <span
                       aria-hidden="true"

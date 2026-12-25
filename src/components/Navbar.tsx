@@ -68,7 +68,7 @@ export function Navbar({ activeSection }: NavbarProps) {
               <a
                 key={item.id}
                 href={item.href}
-                className={`relative py-2 text-[14px] font-medium whitespace-nowrap shrink-0 transition-colors duration-200 ${
+                className={`relative py-2 text-[14.5px] font-medium whitespace-nowrap shrink-0 transition-colors duration-200 ${
                   isActive ? 'text-[#302016]' : 'text-[#665448] hover:text-[#302016]'
                 }`}
               >
@@ -128,7 +128,7 @@ export function Navbar({ activeSection }: NavbarProps) {
                     key={item.id}
                     href={item.href}
                     onClick={handleLinkClick}
-                    className={`flex min-h-[46px] items-center justify-between border-b border-[#E5D7C6]/70 text-[15px] font-medium transition-colors duration-150 ${
+                    className={`flex min-h-[46px] items-center justify-between border-b border-[#E5D7C6]/70 text-[15.5px] font-medium transition-colors duration-150 ${
                       isActive ? 'text-[#795033]' : 'text-[#302016] hover:text-[#795033]'
                     }`}
                   >

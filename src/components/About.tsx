@@ -36,17 +36,17 @@ export function About() {
             {ABOUT_PARAGRAPHS.map((paragraph, index) => (
               <p
                 key={index}
-                className="max-w-[65ch] text-[15.5px] leading-[1.75] text-[#665448] sm:text-[16px]"
+                className="max-w-[65ch] text-[16px] leading-[1.75] text-[#665448] sm:text-[16.5px]"
               >
                 {paragraph}
               </p>
             ))}
 
             <div className="border-t border-[#DECDB8] pt-6">
-              <p className="text-[12px] font-semibold tracking-[0.14em] uppercase text-[#795033]">
+              <p className="text-[12.5px] font-semibold tracking-[0.14em] uppercase text-[#795033]">
                 Areas of Interest
               </p>
-              <p className="mt-3 text-[14.5px] leading-[1.85] text-[#302016]">
+              <p className="mt-3 text-[15px] leading-[1.85] text-[#302016]">
                 {INTERESTS.map((interest, idx) => (
                   <span key={interest}>
                     <span>{interest}</span>
@@ -72,13 +72,13 @@ export function About() {
             <div className="divide-y divide-[#DECDB8] border-y border-[#DECDB8]">
               {ABOUT_HIGHLIGHTS.map((item) => (
                 <motion.div key={item.id} variants={fadeUpVariant} className="py-6">
-                  <p className="text-[12px] font-semibold tracking-[0.14em] uppercase text-[#795033]">
+                  <p className="text-[12.5px] font-semibold tracking-[0.14em] uppercase text-[#795033]">
                     {item.label}
                   </p>
-                  <p className="mt-2 font-[family-name:var(--font-heading)] text-[1.2rem] font-semibold leading-[1.3] text-[#302016]">
+                  <p className="mt-2 font-[family-name:var(--font-heading)] text-[1.25rem] font-semibold leading-[1.3] text-[#302016]">
                     {item.value}
                   </p>
-                  <p className="mt-1 text-[14.5px] text-[#665448]">{item.detail}</p>
+                  <p className="mt-1 text-[15px] text-[#665448]">{item.detail}</p>
                 </motion.div>
               ))}
             </div>

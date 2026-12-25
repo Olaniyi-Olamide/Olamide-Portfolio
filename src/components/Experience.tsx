@@ -37,17 +37,17 @@ export function Experience() {
             >
               {/* Left Timeline Metadata Column */}
               <div className="lg:col-span-4">
-                <p className="text-[12px] font-semibold tracking-[0.14em] uppercase text-[#795033]">
+                <p className="text-[12.5px] font-semibold tracking-[0.14em] uppercase text-[#795033]">
                   {experience.duration}
                 </p>
-                <h3 className="mt-2 text-[1.6rem] font-semibold tracking-[-0.02em] text-[#302016]">
+                <h3 className="mt-2 text-[1.65rem] font-semibold tracking-[-0.02em] text-[#302016]">
                   {experience.company}
                 </h3>
-                <p className="mt-1 text-[15px] font-medium text-[#302016]">
+                <p className="mt-1 text-[15.5px] font-medium text-[#302016]">
                   {experience.role}
                 </p>
 
-                <div className="mt-4 space-y-1.5 text-[14px] text-[#665448]">
+                <div className="mt-4 space-y-1.5 text-[14.5px] text-[#665448]">
                   <p className="flex items-center gap-2">
                     <Briefcase className="h-4 w-4 shrink-0 text-[#B58A62]" strokeWidth={1.75} aria-hidden="true" />
                     <span>{experience.industry}</span>
@@ -61,11 +61,11 @@ export function Experience() {
 
               {/* Right Contributions Column */}
               <div className="rounded-lg border border-[#E5D7C6] bg-[#FFFFFF] p-7 sm:p-9 lg:col-span-8">
-                <p className="text-[15.5px] leading-[1.7] text-[#665448]">
+                <p className="text-[16px] leading-[1.7] text-[#665448]">
                   {experience.summary}
                 </p>
 
-                <h4 className="mt-7 text-[12px] font-semibold tracking-[0.14em] uppercase text-[#795033]">
+                <h4 className="mt-7 text-[12.5px] font-semibold tracking-[0.14em] uppercase text-[#795033]">
                   What I Worked On &amp; Learned
                 </h4>
 
@@ -73,7 +73,7 @@ export function Experience() {
                   {experience.responsibilities.map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-2.5 text-[14.5px] leading-[1.6] text-[#302016]"
+                      className="flex items-start gap-2.5 text-[15px] leading-[1.6] text-[#302016]"
                     >
                       <span
                         aria-hidden="true"

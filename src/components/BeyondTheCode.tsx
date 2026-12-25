@@ -38,13 +38,13 @@ export function BeyondTheCode() {
               variants={fadeUpVariant}
               className="border-t border-[#D8C7B3] pt-6"
             >
-              <p className="text-[12.5px] font-semibold tabular-nums tracking-[0.06em] text-[#795033]">
+              <p className="text-[13px] font-semibold tabular-nums tracking-[0.06em] text-[#795033]">
                 {principle.indexLabel}.
               </p>
-              <h3 className="mt-2.5 text-[1.15rem] font-semibold tracking-[-0.015em] text-[#302016]">
+              <h3 className="mt-2.5 text-[1.2rem] font-semibold tracking-[-0.015em] text-[#302016]">
                 {principle.title}
               </h3>
-              <p className="mt-2.5 text-[14.5px] leading-[1.68] text-[#665448]">
+              <p className="mt-2.5 text-[15px] leading-[1.68] text-[#665448]">
                 {principle.description}
               </p>
             </motion.div>

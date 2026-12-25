@@ -57,7 +57,7 @@ export function Contact() {
           variants={fadeUpVariant}
           className="mx-auto max-w-3xl text-center"
         >
-          <p className="text-[12px] font-semibold tracking-[0.16em] uppercase text-[#665448]">
+          <p className="text-[12.5px] font-semibold tracking-[0.16em] uppercase text-[#665448]">
             Get In Touch
           </p>
 
@@ -69,12 +69,12 @@ export function Contact() {
 
           <h2
             id="contact-heading"
-            className="mt-3 text-[1.95rem] sm:text-[2.45rem] font-semibold leading-[1.15] tracking-[-0.025em] text-[#302016]"
+            className="mt-3 text-[2.05rem] sm:text-[2.55rem] font-semibold leading-[1.15] tracking-[-0.025em] text-[#302016]"
           >
             {PROFILE.contactPrompt}
           </h2>
 
-          <p className="mx-auto mt-4 max-w-[54ch] text-[15.5px] sm:text-[16.5px] leading-[1.7] text-[#665448]">
+          <p className="mx-auto mt-4 max-w-[54ch] text-[16px] sm:text-[17px] leading-[1.7] text-[#665448]">
             {PROFILE.contactDescription}
           </p>
 
@@ -106,7 +106,7 @@ export function Contact() {
             </ActionButton>
           </div>
 
-          <p className="mt-5 text-[14px] font-medium text-[#795033]">
+          <p className="mt-5 text-[14.5px] font-medium text-[#795033]">
             <a
               href={`mailto:${PROFILE.email}`}
               className="underline decoration-[#D8C7B3] underline-offset-4 transition-colors hover:text-[#302016] hover:decoration-[#795033]"
@@ -123,10 +123,10 @@ export function Contact() {
                   <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E5D7C6] bg-[#FFFFFF] text-[#795033] transition-colors duration-200 group-hover:border-[#795033] group-hover:text-[#302016]">
                     <SocialIcon id={link.id} className="h-4 w-4" />
                   </span>
-                  <span className="mt-3 text-[14px] font-semibold text-[#302016]">
+                  <span className="mt-3 text-[14.5px] font-semibold text-[#302016]">
                     {link.label}
                   </span>
-                  <span className="mt-0.5 text-[12.5px] text-[#665448] truncate max-w-full">
+                  <span className="mt-0.5 text-[13px] text-[#665448] truncate max-w-full">
                     {link.id === 'email' ? PROFILE.email : link.handle}
                   </span>
                 </div>

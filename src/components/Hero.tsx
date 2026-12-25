@@ -21,7 +21,7 @@ export function Hero() {
             initial="hidden"
             animate="visible"
             variants={heroItemVariant}
-            className="text-[12px] font-semibold tracking-[0.18em] uppercase text-[#665448]"
+            className="text-[12.5px] font-semibold tracking-[0.18em] uppercase text-[#665448]"
           >
             {PROFILE.roleLabel}
           </motion.p>
@@ -42,7 +42,7 @@ export function Hero() {
             initial="hidden"
             animate="visible"
             variants={heroItemVariant}
-            className="mt-2 max-w-[16ch] text-[2.4rem] font-bold leading-[1.08] tracking-[-0.03em] text-[#302016] sm:text-[3.15rem] lg:text-[3.7rem]"
+            className="mt-2 max-w-[16ch] text-[2.5rem] font-bold leading-[1.08] tracking-[-0.03em] text-[#302016] sm:text-[3.25rem] lg:text-[3.8rem]"
           >
             {PROFILE.heroHeadline}
           </motion.h1>
@@ -52,7 +52,7 @@ export function Hero() {
             initial="hidden"
             animate="visible"
             variants={heroItemVariant}
-            className="mt-6 max-w-[54ch] text-[15.5px] leading-[1.7] text-[#665448] sm:text-[16.5px]"
+            className="mt-6 max-w-[54ch] text-[16px] leading-[1.7] text-[#665448] sm:text-[17px]"
           >
             {PROFILE.heroIntro}
           </motion.p>
@@ -89,7 +89,7 @@ export function Hero() {
                     href={link.url}
                     target={link.id === 'email' ? undefined : '_blank'}
                     rel={link.id === 'email' ? undefined : 'noopener noreferrer'}
-                    className="group inline-flex min-h-[36px] items-center gap-2 text-[13.5px] font-medium text-[#302016] transition-colors duration-200 hover:text-[#795033] whitespace-nowrap shrink-0"
+                    className="group inline-flex min-h-[36px] items-center gap-2 text-[14px] font-medium text-[#302016] transition-colors duration-200 hover:text-[#795033] whitespace-nowrap shrink-0"
                   >
                     <SocialIcon id={link.id} className="h-4 w-4" />
                     <span>{link.label}</span>
@@ -101,7 +101,7 @@ export function Hero() {
                 <span
                   key={link.id}
                   title={link.statusNote}
-                  className="inline-flex min-h-[36px] items-center gap-2 text-[13.5px] font-normal text-[#665448]/75 whitespace-nowrap shrink-0"
+                  className="inline-flex min-h-[36px] items-center gap-2 text-[14px] font-normal text-[#665448]/75 whitespace-nowrap shrink-0"
                 >
                   <SocialIcon id={link.id} className="h-4 w-4 text-[#B58A62]" />
                   <span>{link.label}</span>

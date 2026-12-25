@@ -28,7 +28,7 @@ function ProjectPreviewFrame({ project, className = '' }: { project: ProjectItem
 
 function ProjectMetaRow({ project }: { project: ProjectItem }) {
   return (
-    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12.5px] font-medium text-[#665448]">
+    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px] font-medium text-[#665448]">
       <span className="tabular-nums text-[#795033]">{project.indexLabel}.</span>
       <span>{project.category}</span>
       <span aria-hidden="true" className="text-[#B58A62]">·</span>
@@ -39,7 +39,7 @@ function ProjectMetaRow({ project }: { project: ProjectItem }) {
 
 function ProjectTechLine({ technologies }: { technologies: string[] }) {
   return (
-    <p className="text-[13px] leading-[1.6] text-[#665448]">
+    <p className="text-[13.5px] leading-[1.6] text-[#665448]">
       {technologies.map((tech, idx) => (
         <span key={tech}>
           <span className="font-medium text-[#302016]">{tech}</span>
@@ -64,7 +64,7 @@ function ProjectCardFooter({
       <button
         type="button"
         onClick={onSelect}
-        className="inline-flex min-h-[38px] items-center gap-1.5 text-[13.5px] font-semibold text-[#795033] transition-colors duration-200 hover:text-[#302016] cursor-pointer whitespace-nowrap"
+        className="inline-flex min-h-[38px] items-center gap-1.5 text-[14px] font-semibold text-[#795033] transition-colors duration-200 hover:text-[#302016] cursor-pointer whitespace-nowrap"
       >
         <span>
           {project.kind === 'internship-highlight'
@@ -76,7 +76,7 @@ function ProjectCardFooter({
         <ArrowUpRight className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
       </button>
 
-      <div className="flex items-center gap-4 text-[12.5px]">
+      <div className="flex items-center gap-4 text-[13px]">
         {project.repoUrl ? (
           <a
             href={project.repoUrl}
@@ -180,7 +180,7 @@ export function Projects({ onSelectProject }: ProjectsProps) {
               <div className="flex flex-col justify-between p-7 sm:p-9 lg:col-span-7">
                 <div>
                   <ProjectMetaRow project={project} />
-                  <h3 className="mt-3 text-[1.45rem] sm:text-[1.7rem] font-semibold leading-[1.22] tracking-[-0.02em] text-[#302016]">
+                  <h3 className="mt-3 text-[1.5rem] sm:text-[1.75rem] font-semibold leading-[1.22] tracking-[-0.02em] text-[#302016]">
                     <button
                       type="button"
                       onClick={() => onSelectProject(project)}
@@ -189,7 +189,7 @@ export function Projects({ onSelectProject }: ProjectsProps) {
                       {project.title}
                     </button>
                   </h3>
-                  <p className="mt-3 line-clamp-2 max-w-[60ch] text-[15px] leading-[1.68] text-[#665448]">
+                  <p className="mt-3 line-clamp-2 max-w-[60ch] text-[15.5px] leading-[1.68] text-[#665448]">
                     {project.summary}
                   </p>
 
@@ -197,7 +197,7 @@ export function Projects({ onSelectProject }: ProjectsProps) {
                     {project.features.slice(0, 2).map((feature) => (
                       <li
                         key={feature}
-                        className="flex items-start gap-2.5 text-[13.5px] leading-[1.55] text-[#665448]"
+                        className="flex items-start gap-2.5 text-[14px] leading-[1.55] text-[#665448]"
                       >
                         <span
                           aria-hidden="true"
@@ -211,7 +211,7 @@ export function Projects({ onSelectProject }: ProjectsProps) {
                         <button
                           type="button"
                           onClick={() => onSelectProject(project)}
-                          className="text-[12.5px] font-medium text-[#795033] transition-colors hover:text-[#302016] cursor-pointer"
+                          className="text-[13px] font-medium text-[#795033] transition-colors hover:text-[#302016] cursor-pointer"
                           aria-label={`View all ${project.features.length} features for ${project.title}`}
                         >
                           +{project.features.length - 2} more features
@@ -239,7 +239,7 @@ export function Projects({ onSelectProject }: ProjectsProps) {
             <button
               type="button"
               onClick={() => setShowAllProjects((isShowingAll) => !isShowingAll)}
-              className="inline-flex min-h-[42px] items-center justify-center rounded-md border border-[#D8C7B3] px-5 py-2 text-[13.5px] font-semibold text-[#795033] transition-colors duration-200 hover:border-[#795033] hover:bg-[#EFE5D7] hover:text-[#302016] cursor-pointer"
+              className="inline-flex min-h-[42px] items-center justify-center rounded-md border border-[#D8C7B3] px-5 py-2 text-[14px] font-semibold text-[#795033] transition-colors duration-200 hover:border-[#795033] hover:bg-[#EFE5D7] hover:text-[#302016] cursor-pointer"
               aria-expanded={showAllProjects}
             >
               {showAllProjects

@@ -59,7 +59,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
             </button>
 
             <div className="pr-12">
-              <p className="text-[12.5px] font-medium text-[#665448]">
+              <p className="text-[13px] font-medium text-[#665448]">
                 <span className="tabular-nums text-[#795033]">{project.indexLabel}.</span>{' '}
                 <span>{project.category}</span>
                 <span aria-hidden="true" className="mx-2 text-[#B58A62]">·</span>
@@ -68,7 +68,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
 
               <h3
                 id="project-modal-title"
-                className="mt-2.5 text-[1.5rem] sm:text-[1.8rem] font-semibold leading-[1.2] tracking-[-0.02em] text-[#302016]"
+                className="mt-2.5 text-[1.55rem] sm:text-[1.85rem] font-semibold leading-[1.2] tracking-[-0.02em] text-[#302016]"
               >
                 {project.title}
               </h3>
@@ -86,23 +86,23 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
 
             <div className="mt-6 space-y-6">
               <div>
-                <h4 className="text-[12px] font-semibold tracking-[0.14em] uppercase text-[#795033]">
+                <h4 className="text-[12.5px] font-semibold tracking-[0.14em] uppercase text-[#795033]">
                   Overview
                 </h4>
-                <p className="mt-2 text-[15px] leading-[1.7] text-[#665448]">
+                <p className="mt-2 text-[15.5px] leading-[1.7] text-[#665448]">
                   {project.description}
                 </p>
               </div>
 
               <div>
-                <h4 className="text-[12px] font-semibold tracking-[0.14em] uppercase text-[#795033]">
+                <h4 className="text-[12.5px] font-semibold tracking-[0.14em] uppercase text-[#795033]">
                   Key Features
                 </h4>
                 <ul className="mt-3 space-y-2.5">
                   {project.features.map((feature) => (
                     <li
                       key={feature}
-                      className="flex items-start gap-2.5 text-[14.5px] leading-[1.6] text-[#302016]"
+                      className="flex items-start gap-2.5 text-[15px] leading-[1.6] text-[#302016]"
                     >
                       <span
                         aria-hidden="true"
@@ -115,10 +115,10 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
               </div>
 
               <div>
-                <h4 className="text-[12px] font-semibold tracking-[0.14em] uppercase text-[#795033]">
+                <h4 className="text-[12.5px] font-semibold tracking-[0.14em] uppercase text-[#795033]">
                   Technologies
                 </h4>
-                <p className="mt-2 text-[14.5px] text-[#302016]">
+                <p className="mt-2 text-[15px] text-[#302016]">
                   {project.technologies.map((tech, idx) => (
                     <span key={tech}>
                       <span className="font-medium">{tech}</span>
@@ -145,7 +145,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                     <span>View Repository</span>
                   </ActionLink>
                 ) : (
-                  <span className="inline-flex min-h-[40px] items-center gap-2 rounded-md border border-[#E5D7C6] bg-[#F8F3EA] px-4 py-2 text-[13px] text-[#665448]">
+                  <span className="inline-flex min-h-[40px] items-center gap-2 rounded-md border border-[#E5D7C6] bg-[#F8F3EA] px-4 py-2 text-[13.5px] text-[#665448]">
                     <Github className="h-4 w-4 text-[#B58A62]" strokeWidth={1.6} aria-hidden="true" />
                     <span>
                       {project.kind === 'internship-highlight'
@@ -169,7 +169,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                     <span>Live Demo</span>
                   </ActionLink>
                 ) : (
-                  <span className="inline-flex min-h-[40px] items-center gap-2 rounded-md border border-[#E5D7C6] bg-[#F8F3EA] px-4 py-2 text-[13px] text-[#665448]">
+                  <span className="inline-flex min-h-[40px] items-center gap-2 rounded-md border border-[#E5D7C6] bg-[#F8F3EA] px-4 py-2 text-[13.5px] text-[#665448]">
                     <ExternalLink className="h-4 w-4 text-[#B58A62]" strokeWidth={1.6} aria-hidden="true" />
                     <span>
                       {project.kind === 'internship-highlight'
