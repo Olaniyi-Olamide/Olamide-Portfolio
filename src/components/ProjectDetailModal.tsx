@@ -96,19 +96,19 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
 
               <div>
                 <h4 className="text-[12.5px] font-semibold tracking-[0.14em] uppercase text-[#795033]">
-                  Key Features
+                  Key Contributions
                 </h4>
                 <ul className="mt-3 space-y-2.5">
-                  {project.features.map((feature) => (
+                  {project.contributions.map((contribution) => (
                     <li
-                      key={feature}
+                      key={contribution}
                       className="flex items-start gap-2.5 text-[15px] leading-[1.6] text-[#302016]"
                     >
                       <span
                         aria-hidden="true"
                         className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#B58A62]"
                       />
-                      <span>{feature}</span>
+                      <span>{contribution}</span>
                     </li>
                   ))}
                 </ul>

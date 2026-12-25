@@ -29,7 +29,7 @@ export interface ProjectItem {
   period: string;
   summary: string;
   description: string;
-  features: string[];
+  contributions: string[];
   technologies: string[];
   /** Leave null until actual repository URL is provided */
   repoUrl: string | null;

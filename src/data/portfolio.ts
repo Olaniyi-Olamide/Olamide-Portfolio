@@ -108,44 +108,44 @@ export const INTERESTS: string[] = [
 ];
 
 export const PROJECTS: ProjectItem[] = [
-    {
+  {
     id: 'myxellia-platform',
     indexLabel: '01',
     kind: 'website-project',
     title: 'Myxellia — Official Website Redesign',
-    category: 'In Development',
+    category: 'Frontend Development',
     period: 'Live',
     summary:
-      'Official Website for Myxellia’s digital infrastructure for property developers and real-estate businesses.',
+      'The official website for Myxellia, a digital platform supporting property developers and real-estate businesses.',
     description:
-      'The official Myxellia website explaining how Myxellia supports real-estate operations, including customer onboarding, subscriptions, payments, allocations, realtor management, and branded apps. Product articles, customer stories, partner information, and FAQs help visitors explore the platform.',
-    features: [
-      'Product information for real-estate development workflows',
-      'Articles covering onboarding, payments, and branded apps',
-      'Customer success stories and partner showcases',
-      'FAQs about integrations and platform setup',
+      'Contributed to the frontend development and improvement of Myxellia’s official website, working on product pages, article pages, responsive layouts, and interface refinements. Also worked on improving existing components and ensuring pages aligned with their designs.',
+    contributions: [
+      'Implemented and updated product and article pages.',
+      'Translated Figma designs into responsive frontend interfaces.',
+      'Worked on UI improvements, layout adjustments, and responsiveness.',
+      'Fixed visual issues and refined existing components.',
     ],
     technologies: ['Next.js', 'React', 'Chakra UI', 'Framer Motion', 'TypeScript'],
     repoUrl: null,
     liveUrl: 'https://new-myxellia-l6j5l6556-matador.vercel.app/',
     previewImage: '/Myxellia-Website.jpeg',
   },
-   {
+  {
     id: 'matador-reception',
     indexLabel: '02',
     kind: 'website-project',
     title: 'Veerge Reception',
-    category: 'Visitor Experience',
+    category: 'Frontend Development',
     period: 'Live',
     summary:
-      'A digital front-desk portal for visitors to check in at Matador Trust, notify their contact, and check out when leaving.',
+      'A digital reception platform that simplifies visitor check-in and check-out at Matador Trust.',
     description:
-      'The branded reception experience greets visitors and starts a three-step check-in flow using a phone number and first and last name, with email optional. A separate check-out action supports visitors as they leave.',
-    features: [
-      'Three-step visitor check-in flow',
-      'Collects visitor phone number and name, with optional email',
-      'Lets arriving visitors notify the appropriate contact',
-      'Provides a separate check-out action',
+      'Worked on the frontend redesign of the reception website, helping create a more polished visitor-facing experience. The project involved refining the interface and implementing the reception experience across different screen sizes.',
+    contributions: [
+      'Contributed to the reception website redesign.',
+      'Implemented and refined visitor-facing interface components.',
+      'Worked on responsive layouts and UI improvements.',
+      'Improved the presentation and usability of the reception experience.',
     ],
     technologies: ['Next.js', 'React', 'Chakra UI', 'TypeScript'],
     repoUrl: null,
@@ -157,17 +157,18 @@ export const PROJECTS: ProjectItem[] = [
     indexLabel: '03',
     kind: 'website-project',
     title: 'The Sheltery — Homecoming 2026',
-    category: 'Event Experience',
+    category: 'Event Website',
     period: '2026 · Lagos',
     summary:
-      'A curated real-estate event experience connecting Nigerians at home and in the diaspora with property opportunities and market insight.',
+      'An interactive event website for The Sheltery’s Homecoming 2026, featuring attendee registration, event information, and property opportunities.',
     description:
-      'The site introduces The Sheltery’s Homecoming event and its real-estate programming, then guides guests through registration with interest selection and a personalized pass preview. It also explains the property marketplace, event schedule, and 30-day attendee benefits.',
-    features: [
-      'Three-step attendee registration with an event-pass preview',
-      'Interactive seating information for a limited-capacity event',
-      'Event schedule, venue details, and attendee information',
-      'Property marketplace and post-event purchase incentives',
+      'Handled the frontend development of the event website, translating design files into a fully functional web experience. Built and managed the website, including the attendee registration flow, sign-up functionality, and interactive sections that bring the event experience together.',
+    contributions: [
+      'Translated Figma designs into a fully responsive website.',
+      'Built and managed the overall frontend implementation.',
+      'Developed the attendee registration form and sign-up functionality.',
+      'Implemented interactive sections and event-related experiences.',
+      'Worked on responsive layouts and interface refinements.',
     ],
     technologies: ['Next.js', 'React', 'Chakra UI', 'Framer Motion', 'TypeScript'],
     repoUrl: null,
@@ -179,17 +180,17 @@ export const PROJECTS: ProjectItem[] = [
     indexLabel: '04',
     kind: 'website-project',
     title: 'Core 13 — Official Website',
-    category: 'Property Development',
+    category: 'Corporate Website',
     period: 'Live',
     summary:
-      'A brand and property showcase presenting Core 13’s residential developments and its focus on purposeful, community-centered living.',
+      'A corporate website showcasing Core 13’s residential developments, property projects, and company information.',
     description:
-      'The site introduces Core 13’s approach to residential living through a full-screen project carousel, property stories, company values, and leadership insights. Visitors can explore developments in Abuja and Lagos, view project information, and follow links to brochures or the company’s application.',
-    features: [
-      'Animated carousel featuring three residential developments',
-      'Project information and brochure links',
-      'Company values and leadership insights',
-      'Calls to explore projects and get started',
+      'Contributed to the ongoing improvement of the Core 13 website, expanding its property content and refining key parts of the user experience. Worked on adding property data, improving the initial loading experience, and updating the website’s logo presentation.',
+    contributions: [
+      'Added and updated property data across the website.',
+      'Improved the initial loading state and loading experience.',
+      'Worked on logo updates and presentation.',
+      'Made general website improvements and UI refinements.',
     ],
     technologies: ['Next.js', 'React', 'Chakra UI', 'Framer Motion', 'TypeScript'],
     repoUrl: null,
@@ -204,16 +205,16 @@ export const PROJECTS: ProjectItem[] = [
     category: 'Real Estate Website',
     period: 'Live',
     summary:
-      'A real-estate website helping buyers and renters explore premium homes, land, and off-plan properties and connect with advisors.',
+      'A real-estate website showcasing property listings, resources, and services for prospective buyers and renters.',
     description:
-      'The site introduces The Sheltery’s property services through an interactive homepage and property discovery organized by need and location. Visitors can review availability, ask about private viewings, pricing, and financing, and explore client wins and realtor information.',
-    features: [
-      'Property discovery organized by need and location',
-      'Listings with property location and availability details',
-      'Advisor inquiries for viewings, pricing, and financing',
-      'Sections for client wins, realtors, and company information',
+      'Worked on the frontend development and ongoing improvement of The Sheltery website, expanding its property pages and building out the Resource Hub. Also implemented a MailerLite-powered subscription form to support newsletter sign-ups and audience engagement.',
+    contributions: [
+      'Added new property pages to expand the website’s listings.',
+      'Built the Resource Hub for publishing and accessing useful content.',
+      'Integrated a MailerLite subscription form.',
+      'Worked on general website improvements and responsive UI.',
     ],
-    technologies: ['Next.js', 'React', 'JavaScript', 'Chakra UI'],
+    technologies: ['Next.js', 'React', 'JavaScript', 'Chakra UI', 'MailerLite'],
     repoUrl: null,
     liveUrl: 'https://thesheltery.com/',
     previewImage: '/Sheltery-Website.jpeg',
@@ -223,19 +224,26 @@ export const PROJECTS: ProjectItem[] = [
     indexLabel: '06',
     kind: 'website-project',
     title: 'ChallengeMeNow',
-    category: 'In Development',
+    category: 'Skill Assessment Platform',
     period: 'Live Preview',
     summary:
-      'A timed skill-assessment platform designed to help developers measure and demonstrate their proficiency.',
+      'A skill-assessment platform that allows developers to take challenges and evaluate their technical proficiency.',
     description:
-      'ChallengeMeNow lets users test their knowledge across technology skills through timed, practical challenges. The platform provides granular scoring, identifies weaker areas, and tracks progress over time.',
-    features: [
-      'Timed, practical skill assessments',
-      'Granular scoring to measure proficiency',
-      'Identifies areas for improvement',
-      'Progress tracking across assessments',
+      'Contributed to the frontend development of the platform, building reusable interface components and implementing key parts of the assessment experience, including quiz and score pages.',
+    contributions: [
+      'Built reusable frontend components.',
+      'Implemented quiz pages and assessment interfaces.',
+      'Developed score pages for presenting assessment results.',
+      'Worked on interactive UI elements and responsive layouts.',
     ],
-    technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Lucide React'],
+    technologies: [
+      'Next.js',
+      'React',
+      'TypeScript',
+      'Tailwind CSS',
+      'Framer Motion',
+      'Lucide React',
+    ],
     repoUrl: null,
     liveUrl: 'https://challengemenow.xyz',
     previewImage: '/cmn.png',
@@ -245,17 +253,18 @@ export const PROJECTS: ProjectItem[] = [
     indexLabel: '07',
     kind: 'website-project',
     title: 'Todo App',
-    category: 'Completed',
+    category: 'Personal Project',
     period: 'Live',
     summary:
-      'An interactive task manager with a playful interface and light and dark themes.',
+      'A responsive task management application for organising and tracking everyday tasks.',
     description:
-      'The Todo App helps users organize daily tasks through a highly interactive experience. It combines task-management tools with a playful authentication flow, custom styling, and a theme toggle.',
-    features: [
-      'Tools for organizing daily tasks',
-      'Light and dark theme toggle',
-      'Interactive authentication flow',
-      'Responsive, custom-styled interface',
+      'Built a task management application with an interactive interface, reusable components, and theme customisation. The project provided an opportunity to practise React, TypeScript, and frontend state management.',
+    contributions: [
+      'Built the application interface and reusable components.',
+      'Implemented task creation and organisation interactions.',
+      'Added light and dark theme switching.',
+      'Developed an interactive authentication interface.',
+      'Implemented responsive layouts and UI animations.',
     ],
     technologies: [
       'React',
@@ -274,16 +283,17 @@ export const PROJECTS: ProjectItem[] = [
     indexLabel: '08',
     kind: 'website-project',
     title: 'Advice Generator App',
-    category: 'Completed',
+    category: 'Personal Project',
     period: 'Live',
     summary:
-      'A minimalist, responsive app that serves a quick piece of advice at the click of a button.',
+      'A minimalist application that generates random pieces of advice through a simple interactive interface.',
     description:
-      'The Advice Generator presents short advice in a simple interface, offering users a quick dose of inspiration through a focused interaction.',
-    features: [
-      'Generates advice on demand',
-      'Minimal, focused interface',
-      'Responsive layout',
+      'Built a responsive application that retrieves and displays random advice when users interact with the generate button.',
+    contributions: [
+      'Implemented the application interface from a design reference.',
+      'Integrated the advice-generation functionality.',
+      'Handled dynamic content updates.',
+      'Created a responsive layout for different screen sizes.',
     ],
     technologies: ['HTML', 'JavaScript', 'CSS'],
     repoUrl: 'https://github.com/Olaniyi-Olamide/ADVICE-GENERATOR-APP.git',
@@ -295,17 +305,17 @@ export const PROJECTS: ProjectItem[] = [
     indexLabel: '09',
     kind: 'website-project',
     title: 'Age Calculator App',
-    category: 'Completed',
+    category: 'Personal Project',
     period: 'Live',
     summary:
-      'A date-of-birth calculator that displays a user’s age in detailed units.',
+      'A date-of-birth calculator that determines a user’s age in years, months, and days.',
     description:
-      'The Age Calculator determines a user’s age from their birthdate, with input validation and a responsive layout. Its results break age down into precise metrics.',
-    features: [
-      'Calculates age from a submitted birthdate',
-      'Validates date input',
-      'Displays age as detailed metrics',
-      'Responsive interface',
+      'Built an interactive age calculator that processes user-submitted birthdates, validates input, and displays the calculated age in a clear results interface.',
+    contributions: [
+      'Implemented the date-of-birth input interface.',
+      'Developed the age calculation functionality.',
+      'Added input validation and error handling.',
+      'Created a responsive results layout.',
     ],
     technologies: ['HTML', 'JavaScript', 'CSS'],
     repoUrl: 'https://github.com/Olaniyi-Olamide/AGE-CALCULATOR.git',

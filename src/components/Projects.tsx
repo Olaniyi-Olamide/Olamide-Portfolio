@@ -223,27 +223,27 @@ export function Projects({ onSelectProject }: ProjectsProps) {
                   </p>
 
                   <ul className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                    {project.features.slice(0, 2).map((feature) => (
+                    {project.contributions.slice(0, 2).map((contribution) => (
                       <li
-                        key={feature}
+                        key={contribution}
                         className="flex items-start gap-2.5 text-[14px] leading-[1.55] text-[#665448]"
                       >
                         <span
                           aria-hidden="true"
                           className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#795033]"
                         />
-                        <span className="line-clamp-2">{feature}</span>
+                        <span className="line-clamp-2">{contribution}</span>
                       </li>
                     ))}
-                    {project.features.length > 2 ? (
+                    {project.contributions.length > 2 ? (
                       <li>
                         <button
                           type="button"
                           onClick={() => onSelectProject(project)}
                           className="text-[13px] font-medium text-[#795033] transition-colors hover:text-[#302016] cursor-pointer"
-                          aria-label={`View all ${project.features.length} features for ${project.title}`}
+                          aria-label={`View all ${project.contributions.length} contributions for ${project.title}`}
                         >
-                          +{project.features.length - 2} more features
+                          +{project.contributions.length - 2} more contributions
                         </button>
                       </li>
                     ) : null}
