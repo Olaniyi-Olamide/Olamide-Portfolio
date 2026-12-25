@@ -67,7 +67,7 @@ export interface PrincipleItem {
 
 /** Strict union of the 5 curated phrases rendered in Allura */
 export type ScriptPhrase =
-  | "Hello, I'm Olaniyi."
+  | "Hello, I'm Olamide."
   | 'Beyond the code.'
   | 'Selected work.'
   | 'My journey.'

@@ -80,7 +80,7 @@ export function Hero() {
             variants={heroItemVariant}
             className="mt-4"
           >
-            <ScriptAccent phrase="Hello, I'm Olaniyi." size="hero" />
+            <ScriptAccent phrase="Hello, I'm Olamide." size="hero" />
           </motion.div>
 
           <motion.h1
