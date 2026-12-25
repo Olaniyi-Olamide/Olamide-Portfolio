@@ -147,7 +147,7 @@ export function Projects({ onSelectProject }: ProjectsProps) {
           <SectionHeader
             scriptPhrase="Selected work."
             heading="Things I've been building."
-            description="Web experiences across real estate, events, and visitor management."
+            description="A collection of projects where I've explored ideas, solved problems, and brought designs to life."
             headingId="projects-heading"
           />
         </motion.div>
