@@ -110,7 +110,7 @@ export const INTERESTS: string[] = [
 export const PROJECTS: ProjectItem[] = [
     {
     id: 'myxellia-platform',
-    indexLabel: '02',
+    indexLabel: '01',
     kind: 'website-project',
     title: 'Myxellia — Official Website',
     category: 'Product Website',
@@ -132,7 +132,7 @@ export const PROJECTS: ProjectItem[] = [
   },
    {
     id: 'matador-reception',
-    indexLabel: '04',
+    indexLabel: '02',
     kind: 'website-project',
     title: 'Veerge Reception',
     category: 'Visitor Experience',
@@ -154,7 +154,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'sheltery-homecoming',
-    indexLabel: '01',
+    indexLabel: '03',
     kind: 'website-project',
     title: 'The Sheltery — Homecoming 2026',
     category: 'Event Experience',
@@ -176,7 +176,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'core-thirteen',
-    indexLabel: '03',
+    indexLabel: '04',
     kind: 'website-project',
     title: 'Core 13 — Official Website',
     category: 'Property Development',
