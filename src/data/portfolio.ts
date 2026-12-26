@@ -16,7 +16,7 @@ import type {
 
 export const PROFILE = {
   fullName: 'Olaniyi Olamide',
-  initials: 'OA',
+  initials: 'OO',
   roleLabel: 'Frontend Developer',
   heroHeadline: 'Building thoughtful digital experiences.',
   heroIntro:
