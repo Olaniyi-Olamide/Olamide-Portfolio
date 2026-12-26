@@ -1,4 +1,5 @@
 import { PROFILE, SOCIAL_LINKS } from '../data/portfolio';
+import { SpotifyNowPlaying } from './SpotifyNowPlaying';
 import { OAMonogram } from './ui/OAMonogram';
 import { SocialIcon } from './ui/SocialIcon';
 
@@ -8,6 +9,12 @@ export function Footer() {
   return (
     <footer className="border-t border-[#E5D7C6] bg-[#EFE5D7] py-12 sm:py-14">
       <div className="mx-auto max-w-[1200px] px-6 sm:px-8 lg:px-10">
+
+        {/* Spotify Now Playing */}
+        <div className="mb-10 max-w-sm">
+          <SpotifyNowPlaying />
+        </div>
+
         <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
           <div className="flex items-start gap-4 sm:items-center">
             <a
