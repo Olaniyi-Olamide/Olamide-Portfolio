@@ -86,7 +86,7 @@ export const ABOUT_HIGHLIGHTS: FactualHighlight[] = [
   },
   {
     id: 'experience',
-    label: 'Experiences',
+    label: 'Experience',
     value: 'Frontend Engineer Intern at Myxellia',
     detail: 'Collaborated with frontend, backend, and QA teams',
   },
