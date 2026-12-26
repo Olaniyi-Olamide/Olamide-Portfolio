@@ -16,7 +16,7 @@ import type {
 
 export const PROFILE = {
   fullName: 'Olaniyi Olamide',
-  initials: 'OO',
+  initials: 'OA',
   roleLabel: 'Frontend Developer',
   heroHeadline: 'Building thoughtful digital experiences.',
   heroIntro:
@@ -86,7 +86,7 @@ export const ABOUT_HIGHLIGHTS: FactualHighlight[] = [
   },
   {
     id: 'experience',
-    label: 'Experience',
+    label: 'Experiences',
     value: 'Frontend Engineer Intern at Myxellia',
     detail: 'Collaborated with frontend, backend, and QA teams',
   },
