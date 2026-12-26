@@ -1,3 +1,5 @@
+'use client';
+
 import { motion } from 'framer-motion';
 import { Code2, Database, Layers, Wrench } from 'lucide-react';
 import { SKILL_GROUPS } from '../data/portfolio';

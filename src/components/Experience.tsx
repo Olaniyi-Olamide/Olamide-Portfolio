@@ -1,3 +1,5 @@
+'use client';
+
 import { motion } from 'framer-motion';
 import { Briefcase, MapPin } from 'lucide-react';
 import { EXPERIENCES } from '../data/portfolio';
