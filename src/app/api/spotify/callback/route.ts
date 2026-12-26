@@ -41,11 +41,8 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
 
   if (!state || !storedState || state !== storedState) {
     console.warn('[Spotify callback] OAuth state mismatch — possible CSRF attempt');
-    return htmlResponse(
-      'Authorization Failed',
-      '<p>OAuth state validation failed. Please try authorizing again.</p>',
-      400
-    );
+    // Return 404 rather than a descriptive error — don't confirm the route exists
+    return NextResponse.json({ error: 'Not found' }, { status: 404 });
   }
 
   if (!code) {
