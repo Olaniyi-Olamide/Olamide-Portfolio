@@ -1,3 +1,5 @@
+'use client';
+
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';

@@ -1,33 +1,23 @@
+'use client';
+
 import { MotionConfig } from 'framer-motion';
 import { useEffect, useState } from 'react';
-import { About } from './components/About';
-import { BeyondTheCode } from './components/BeyondTheCode';
-import { Contact } from './components/Contact';
-import { Experience } from './components/Experience';
-import { Footer } from './components/Footer';
-import { Hero } from './components/Hero';
-import { Navbar } from './components/Navbar';
-import { ProjectDetailModal } from './components/ProjectDetailModal';
-import { Projects } from './components/Projects';
-import { Skills } from './components/Skills';
-import { NAV_ITEMS } from './data/portfolio';
-import type { ProjectItem } from './types/portfolio';
+import { About } from './About';
+import { BeyondTheCode } from './BeyondTheCode';
+import { Contact } from './Contact';
+import { Experience } from './Experience';
+import { Footer } from './Footer';
+import { Hero } from './Hero';
+import { Navbar } from './Navbar';
+import { ProjectDetailModal } from './ProjectDetailModal';
+import { Projects } from './Projects';
+import { Skills } from './Skills';
+import { NAV_ITEMS } from '../data/portfolio';
+import type { ProjectItem } from '../types/portfolio';
 
-export default function App() {
+export function PortfolioApp() {
   const [activeSection, setActiveSection] = useState<string>('home');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
-
-  // Sync canonical link dynamically for SPA hosting environments
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.rel = 'canonical';
-      document.head.appendChild(canonical);
-    }
-    canonical.href = `${window.location.origin}${window.location.pathname}`;
-  }, []);
 
   // Track active section in navigation bar while scrolling
   useEffect(() => {

@@ -1,3 +1,5 @@
+'use client';
+
 import { motion } from 'framer-motion';
 import { PRINCIPLES } from '../data/portfolio';
 import { fadeUpVariant, staggerContainerVariant, VIEWPORT_ONCE } from '../lib/motion';
