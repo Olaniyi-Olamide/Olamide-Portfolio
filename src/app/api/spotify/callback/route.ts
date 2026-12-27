@@ -8,12 +8,13 @@
  *    where hmac is HMAC-SHA256(SPOTIFY_ADMIN_SECRET, state).
  *  - This route re-derives the hmac and compares it in constant time before
  *    doing anything else. Any request that didn't come through a legitimately
- *    protected /api/spotify/login call will fail this check and get a 404.
+ *    protected /api/spotify/login call will fail this check and hit the 404 page.
  *  - The refresh token is shown only in the HTML response so the owner can
  *    copy it. It is never returned as JSON or included in a URL.
  */
 
 import { type NextRequest, NextResponse } from 'next/server';
+import { notFound } from 'next/navigation';
 import { exchangeCodeForTokens, SpotifyAuthError } from '@/src/lib/spotify/auth';
 
 export const dynamic = 'force-dynamic';
@@ -60,23 +61,21 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
   const cookieState = pipeIndex !== -1 ? cookieValue.slice(0, pipeIndex) : '';
   const cookieMac = pipeIndex !== -1 ? cookieValue.slice(pipeIndex + 1) : '';
 
-  // No secret configured, missing cookie, or malformed cookie → 404
   if (!adminSecret || !cookieState || !cookieMac) {
     console.warn('[Spotify callback] Missing admin secret or malformed state cookie');
-    return NextResponse.json({ error: 'Not found' }, { status: 404 });
+    notFound();
   }
 
-  // Re-derive the expected hmac and compare in constant time
   const expectedMac = await hmacHex(adminSecret, cookieState);
   if (!safeEqual(cookieMac, expectedMac)) {
     console.warn('[Spotify callback] HMAC verification failed — unauthorized callback attempt');
-    return NextResponse.json({ error: 'Not found' }, { status: 404 });
+    notFound();
   }
 
   // --- CSRF: state from Spotify must match state from cookie ---
   if (!state || state !== cookieState) {
     console.warn('[Spotify callback] OAuth state mismatch — possible CSRF attempt');
-    return NextResponse.json({ error: 'Not found' }, { status: 404 });
+    notFound();
   }
 
   // --- User declined authorization ---

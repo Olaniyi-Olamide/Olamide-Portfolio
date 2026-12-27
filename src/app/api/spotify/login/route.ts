@@ -15,6 +15,7 @@
  */
 
 import { type NextRequest, NextResponse } from 'next/server';
+import { notFound } from 'next/navigation';
 import { buildAuthorizationUrl, generateOAuthState } from '@/src/lib/spotify/auth';
 
 export const dynamic = 'force-dynamic';
@@ -51,13 +52,13 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
 
   if (!adminSecret) {
     console.error('[Spotify login] SPOTIFY_ADMIN_SECRET is not set');
-    return NextResponse.json({ error: 'Not found' }, { status: 404 });
+    notFound();
   }
 
   const providedSecret = request.nextUrl.searchParams.get('secret') ?? '';
 
   if (!safeEqual(providedSecret, adminSecret)) {
-    return NextResponse.json({ error: 'Not found' }, { status: 404 });
+    notFound();
   }
 
   try {
