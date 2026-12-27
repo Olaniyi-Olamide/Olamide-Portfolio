@@ -8,13 +8,13 @@
  *    where hmac is HMAC-SHA256(SPOTIFY_ADMIN_SECRET, state).
  *  - This route re-derives the hmac and compares it in constant time before
  *    doing anything else. Any request that didn't come through a legitimately
- *    protected /api/spotify/login call will fail this check and hit the 404 page.
+ *    protected /api/spotify/login call fails this check and is redirected to
+ *    the portfolio's 404 page.
  *  - The refresh token is shown only in the HTML response so the owner can
  *    copy it. It is never returned as JSON or included in a URL.
  */
 
 import { type NextRequest, NextResponse } from 'next/server';
-import { notFound } from 'next/navigation';
 import { exchangeCodeForTokens, SpotifyAuthError } from '@/src/lib/spotify/auth';
 
 export const dynamic = 'force-dynamic';
@@ -35,7 +35,7 @@ async function hmacHex(secret: string, message: string): Promise<string> {
     .join('');
 }
 
-/** Constant-time hex string comparison */
+/** Constant-time string comparison */
 function safeEqual(a: string, b: string): boolean {
   if (a.length !== b.length) return false;
   let result = 0;
@@ -63,19 +63,19 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
 
   if (!adminSecret || !cookieState || !cookieMac) {
     console.warn('[Spotify callback] Missing admin secret or malformed state cookie');
-    notFound();
+    return NextResponse.redirect(new URL('/_not-found', request.nextUrl));
   }
 
   const expectedMac = await hmacHex(adminSecret, cookieState);
   if (!safeEqual(cookieMac, expectedMac)) {
     console.warn('[Spotify callback] HMAC verification failed — unauthorized callback attempt');
-    notFound();
+    return NextResponse.redirect(new URL('/_not-found', request.nextUrl));
   }
 
   // --- CSRF: state from Spotify must match state from cookie ---
   if (!state || state !== cookieState) {
     console.warn('[Spotify callback] OAuth state mismatch — possible CSRF attempt');
-    notFound();
+    return NextResponse.redirect(new URL('/_not-found', request.nextUrl));
   }
 
   // --- User declined authorization ---
