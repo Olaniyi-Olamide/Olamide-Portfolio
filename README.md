@@ -1,6 +1,6 @@
-# Olaniyi Olamide — Frontend Developer Portfolio
+# Hi, I'm Olamide, a Frontend Developer.
 
-A responsive single-page portfolio for Olaniyi Olamide, a Frontend Developer and Computer Science student at the University of Ilorin. The site presents his profile, selected projects, technical skills, experience, interests, and contact information.
+My personal portfolio; a space where I document the work I've done, the things I've learned, and how I approach building for the web. I'm a Frontend Developer and Computer Science student, and I built this to share my projects, experience, and a bit of how I think about frontend development.
 
 ## Tech Stack
 
