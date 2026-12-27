@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { ArrowDownRight } from 'lucide-react';
 import { PROFILE, SOCIAL_LINKS } from '../data/portfolio';
 import { EASE_SETTLE, heroItemVariant } from '../lib/motion';
+import { SpotifyHeroLine } from './SpotifyNowPlaying';
 import { ActionLink } from './ui/ActionButton';
 import { ScriptAccent } from './ui/ScriptAccent';
 import { SocialIcon } from './ui/SocialIcon';
@@ -112,6 +113,7 @@ export function Hero() {
               );
             })}
           </motion.div>
+
         </div>
 
         {/* Right Column: Editorial Portrait Frame */}
@@ -119,7 +121,7 @@ export function Hero() {
           initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.65, delay: 0.12, ease: EASE_SETTLE }}
-          className="flex flex-col items-center lg:col-span-5 lg:items-end"
+          className="flex flex-col items-center gap-6 lg:col-span-5 lg:items-end"
         >
           <div className="relative flex aspect-square w-full max-w-[330px] items-center justify-center sm:max-w-[380px] lg:max-w-[400px]">
             {/* Restrained concentric decorative rings */}
@@ -149,6 +151,11 @@ export function Hero() {
                 className="h-full w-full object-cover object-top"
               />
             </div>
+          </div>
+
+          {/* Spotify now-playing line — sits below the portrait, hidden when offline */}
+          <div className="w-full max-w-[330px] sm:max-w-[380px] lg:max-w-[400px]">
+            <SpotifyHeroLine />
           </div>
         </motion.div>
       </div>

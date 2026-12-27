@@ -1,51 +1,39 @@
 'use client';
 
 /**
- * SpotifyNowPlaying
+ * Spotify UI components
  *
- * Displays the portfolio owner's current or most recent Spotify track.
- * Polling interval: 45 seconds (stays well within Spotify's rate limits).
- * Progress is interpolated locally between refreshes — not polled every second.
+ * SpotifyNowPlaying  — full card for the footer
+ * SpotifyHeroLine    — inline sentence for the hero
  *
- * Visual design:
- *  - Matches the cream/chocolate editorial palette.
- *  - Spotify green is used sparingly: icon, live dot, equalizer bars.
- *  - Framer Motion for entry, state transitions and equalizer animation.
- *  - Respects prefers-reduced-motion via MotionConfig in the parent.
+ * Both consume useSpotifyNowPlaying so a single API poll serves both surfaces.
+ * When this file is imported in two places React still creates two hook
+ * instances (one per component mount), so if both are on screen at the same
+ * time they will each poll independently.  In this portfolio the footer card
+ * is kept and the hero line is a lightweight addition, so the duplication is
+ * acceptable.  If you later want a single shared fetch, lift the hook into a
+ * React context.
  */
 
 import { AnimatePresence, motion } from 'framer-motion';
-import { useCallback, useEffect, useRef, useState } from 'react';
 import { EASE_SETTLE } from '../lib/motion';
-import type { NowPlayingResponse, NowPlayingTrack } from '../lib/spotify/types';
+import type { NowPlayingTrack } from '../lib/spotify/types';
+import { useSpotifyNowPlaying } from '../hooks/useSpotifyNowPlaying';
 
 // ---------------------------------------------------------------------------
-// Constants
+// Shared primitives
 // ---------------------------------------------------------------------------
 
-const POLL_INTERVAL_MS = 45_000;
-const PROGRESS_TICK_MS = 1_000;
-
-// ---------------------------------------------------------------------------
-// Sub-components
-// ---------------------------------------------------------------------------
-
-/** Animated Spotify-green equalizer — shown only when a track is playing */
+/** Animated Spotify-green equalizer bars */
 function Equalizer() {
   return (
-    <span
-      className="inline-flex items-end gap-[2.5px]"
-      aria-hidden="true"
-      title="Currently playing"
-    >
-      {[0.6, 1, 0.75].map((relativeHeight, i) => (
+    <span className="inline-flex items-end gap-[2.5px]" aria-hidden="true">
+      {[0.6, 1, 0.75].map((h, i) => (
         <motion.span
           key={i}
           className="block w-[3px] rounded-full bg-[#1DB954]"
-          style={{ height: `${relativeHeight * 10}px` }}
-          animate={{
-            scaleY: [1, 0.4 + relativeHeight * 0.6, 1],
-          }}
+          style={{ height: `${h * 10}px` }}
+          animate={{ scaleY: [1, 0.4 + h * 0.6, 1] }}
           transition={{
             duration: 0.8 + i * 0.15,
             repeat: Infinity,
@@ -59,7 +47,6 @@ function Equalizer() {
   );
 }
 
-/** Spotify wordmark / icon SVG (official shape, Spotify green) */
 function SpotifyIcon({ className = 'h-5 w-5' }: { className?: string }) {
   return (
     <svg
@@ -78,12 +65,88 @@ function SpotifyIcon({ className = 'h-5 w-5' }: { className?: string }) {
   );
 }
 
-/** Skeleton shown during the initial load */
+// ---------------------------------------------------------------------------
+// SpotifyHeroLine
+// ---------------------------------------------------------------------------
+
+/**
+ * A single line of text shown below the social links in the hero section.
+ * Renders nothing while loading and nothing when offline — no layout shift.
+ *
+ * Playing:         "Currently listening to Song Title by Artist  ≋≋≋"
+ * Recently played: "Last listened to Song Title by Artist"
+ */
+export function SpotifyHeroLine() {
+  const { data, loading } = useSpotifyNowPlaying();
+
+  // Don't reserve space while loading or when there's nothing to show
+  if (loading) return null;
+  if (!data || data.status === 'offline') return null;
+
+  const track = data.track;
+  const isPlaying = data.status === 'playing';
+
+  return (
+    <AnimatePresence>
+      <motion.div
+        initial={{ opacity: 0, y: 6 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.5, ease: EASE_SETTLE }}
+        className="flex flex-wrap items-center gap-x-1.5 gap-y-1"
+      >
+        <SpotifyIcon className="h-3.5 w-3.5 shrink-0" />
+
+        <p className="text-[13.5px] leading-snug text-[#665448]">
+          {isPlaying ? (
+            <>
+              Currently listening to{' '}
+              <a
+                href={track.spotifyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[#302016] underline decoration-[#D8C7B3] underline-offset-[3px] transition-colors duration-200 hover:text-[#795033] hover:decoration-[#795033]"
+              >
+                {track.title}
+              </a>{' '}
+              by{' '}
+              <span className="font-medium text-[#302016]">
+                {track.artists.join(', ')}
+              </span>
+            </>
+          ) : (
+            <>
+              Last listened to{' '}
+              <a
+                href={track.spotifyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[#302016] underline decoration-[#D8C7B3] underline-offset-[3px] transition-colors duration-200 hover:text-[#795033] hover:decoration-[#795033]"
+              >
+                {track.title}
+              </a>{' '}
+              by{' '}
+              <span className="font-medium text-[#302016]">
+                {track.artists.join(', ')}
+              </span>
+            </>
+          )}
+        </p>
+
+        {isPlaying && <Equalizer />}
+      </motion.div>
+    </AnimatePresence>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Footer card helpers
+// ---------------------------------------------------------------------------
+
 function SkeletonLoader() {
   return (
     <div className="animate-pulse" aria-label="Loading Spotify activity" role="status">
       <div className="flex items-start gap-4">
-        {/* Album art placeholder */}
         <div className="h-16 w-16 shrink-0 rounded-md bg-[#E5D7C6] sm:h-[72px] sm:w-[72px]" />
         <div className="flex-1 space-y-2.5 pt-1">
           <div className="h-3 w-3/4 rounded bg-[#E5D7C6]" />
@@ -97,7 +160,6 @@ function SkeletonLoader() {
   );
 }
 
-/** Format milliseconds to M:SS */
 function formatDuration(ms: number): string {
   const totalSeconds = Math.floor(ms / 1000);
   const minutes = Math.floor(totalSeconds / 60);
@@ -105,22 +167,16 @@ function formatDuration(ms: number): string {
   return `${minutes}:${seconds.toString().padStart(2, '0')}`;
 }
 
-/** Time since a played_at ISO timestamp, e.g. "3 min ago" */
 function timeAgo(isoTimestamp: string): string {
   const diffMs = Date.now() - new Date(isoTimestamp).getTime();
   const diffMinutes = Math.floor(diffMs / 60_000);
   const diffHours = Math.floor(diffMinutes / 60);
   const diffDays = Math.floor(diffHours / 24);
-
   if (diffDays >= 1) return diffDays === 1 ? 'yesterday' : `${diffDays} days ago`;
   if (diffHours >= 1) return diffHours === 1 ? '1 hr ago' : `${diffHours} hrs ago`;
   if (diffMinutes >= 1) return diffMinutes === 1 ? '1 min ago' : `${diffMinutes} min ago`;
   return 'just now';
 }
-
-// ---------------------------------------------------------------------------
-// Track display
-// ---------------------------------------------------------------------------
 
 interface TrackCardProps {
   track: NowPlayingTrack;
@@ -130,9 +186,10 @@ interface TrackCardProps {
 
 function TrackCard({ track, status, interpolatedProgressMs }: TrackCardProps) {
   const isPlaying = status === 'playing';
-  const progressPct = track.durationMs > 0
-    ? Math.min((interpolatedProgressMs / track.durationMs) * 100, 100)
-    : 0;
+  const progressPct =
+    track.durationMs > 0
+      ? Math.min((interpolatedProgressMs / track.durationMs) * 100, 100)
+      : 0;
 
   return (
     <motion.div
@@ -143,9 +200,7 @@ function TrackCard({ track, status, interpolatedProgressMs }: TrackCardProps) {
       transition={{ duration: 0.35, ease: EASE_SETTLE }}
       className="flex flex-col gap-4"
     >
-      {/* Track row */}
       <div className="flex items-start gap-4">
-        {/* Album artwork */}
         <a
           href={track.spotifyUrl}
           target="_blank"
@@ -171,7 +226,6 @@ function TrackCard({ track, status, interpolatedProgressMs }: TrackCardProps) {
           )}
         </a>
 
-        {/* Track metadata */}
         <div className="min-w-0 flex-1">
           <a
             href={track.spotifyUrl}
@@ -187,55 +241,38 @@ function TrackCard({ track, status, interpolatedProgressMs }: TrackCardProps) {
               {track.title}
             </p>
           </a>
-
-          <p
-            className="mt-0.5 truncate text-[13px] text-[#665448]"
-            title={track.artists.join(', ')}
-          >
+          <p className="mt-0.5 truncate text-[13px] text-[#665448]" title={track.artists.join(', ')}>
             {track.artists.join(', ')}
           </p>
-
-          <p
-            className="mt-0.5 truncate text-[12.5px] text-[#B58A62]"
-            title={track.album}
-          >
+          <p className="mt-0.5 truncate text-[12.5px] text-[#B58A62]" title={track.album}>
             {track.album}
           </p>
-
-          {/* Status badge */}
           <div className="mt-2 flex items-center gap-2">
             {isPlaying ? (
               <>
-                <span
-                  className="h-1.5 w-1.5 rounded-full bg-[#1DB954]"
-                  aria-hidden="true"
-                />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#1DB954]" aria-hidden="true" />
                 <span className="text-[11.5px] font-medium tracking-[0.04em] text-[#665448]">
                   Now playing
                 </span>
                 <Equalizer />
               </>
             ) : (
-              <>
-                <span className="text-[11.5px] font-medium tracking-[0.04em] text-[#B58A62]">
-                  Last played
-                  {track.playedAt ? ` · ${timeAgo(track.playedAt)}` : ''}
-                </span>
-              </>
+              <span className="text-[11.5px] font-medium tracking-[0.04em] text-[#B58A62]">
+                Last played{track.playedAt ? ` · ${timeAgo(track.playedAt)}` : ''}
+              </span>
             )}
           </div>
         </div>
       </div>
 
-      {/* Progress bar — only when playing */}
       {isPlaying && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.3, delay: 0.15 }}
           className="space-y-1.5"
-          aria-label={`Playback progress: ${formatDuration(interpolatedProgressMs)} of ${formatDuration(track.durationMs)}`}
           role="progressbar"
+          aria-label={`Playback progress: ${formatDuration(interpolatedProgressMs)} of ${formatDuration(track.durationMs)}`}
           aria-valuenow={Math.round(progressPct)}
           aria-valuemin={0}
           aria-valuemax={100}
@@ -258,115 +295,11 @@ function TrackCard({ track, status, interpolatedProgressMs }: TrackCardProps) {
 }
 
 // ---------------------------------------------------------------------------
-// Main component
+// SpotifyNowPlaying — full footer card
 // ---------------------------------------------------------------------------
 
 export function SpotifyNowPlaying() {
-  const [data, setData] = useState<NowPlayingResponse | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
-
-  // Interpolated progress (ms) — updated every second when playing
-  const [interpolatedProgress, setInterpolatedProgress] = useState(0);
-
-  const pollTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const progressTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const lastFetchTimeRef = useRef<number>(0);
-
-  // ---------------------------------------------------------------------------
-  // Fetch now-playing data
-  // ---------------------------------------------------------------------------
-
-  const fetchData = useCallback(async () => {
-    // Prevent overlapping requests
-    if (Date.now() - lastFetchTimeRef.current < 5_000) return;
-    lastFetchTimeRef.current = Date.now();
-
-    try {
-      const res = await fetch('/api/spotify/now-playing', { cache: 'no-store' });
-
-      if (!res.ok) {
-        // Treat server errors as a temporary offline state rather than hard error
-        setData({ status: 'offline', updatedAt: new Date().toISOString() });
-        setError(false);
-        return;
-      }
-
-      const json = (await res.json()) as NowPlayingResponse;
-      setData(json);
-      setError(false);
-
-      // Seed interpolated progress from the server response
-      if (json.status === 'playing') {
-        setInterpolatedProgress(json.track.progressMs ?? 0);
-      }
-    } catch {
-      // Network failure — don't surface technical errors to visitors
-      setError(true);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  // ---------------------------------------------------------------------------
-  // Polling
-  // ---------------------------------------------------------------------------
-
-  const scheduleNextPoll = useCallback(() => {
-    if (pollTimerRef.current) clearTimeout(pollTimerRef.current);
-
-    pollTimerRef.current = setTimeout(() => {
-      fetchData().then(scheduleNextPoll);
-    }, POLL_INTERVAL_MS);
-  }, [fetchData]);
-
-  useEffect(() => {
-    // Initial fetch
-    fetchData().then(scheduleNextPoll);
-
-    // Pause polling when the tab is hidden; resume on visibility
-    const handleVisibilityChange = () => {
-      if (document.hidden) {
-        if (pollTimerRef.current) clearTimeout(pollTimerRef.current);
-      } else {
-        fetchData().then(scheduleNextPoll);
-      }
-    };
-
-    document.addEventListener('visibilitychange', handleVisibilityChange);
-
-    return () => {
-      document.removeEventListener('visibilitychange', handleVisibilityChange);
-      if (pollTimerRef.current) clearTimeout(pollTimerRef.current);
-    };
-  }, [fetchData, scheduleNextPoll]);
-
-  // ---------------------------------------------------------------------------
-  // Local progress interpolation
-  // ---------------------------------------------------------------------------
-
-  useEffect(() => {
-    if (progressTimerRef.current) clearInterval(progressTimerRef.current);
-
-    if (data?.status !== 'playing') return;
-
-    progressTimerRef.current = setInterval(() => {
-      setInterpolatedProgress((prev) => {
-        const next = prev + PROGRESS_TICK_MS;
-        return data.status === 'playing'
-          ? Math.min(next, data.track.durationMs)
-          : prev;
-      });
-    }, PROGRESS_TICK_MS);
-
-    return () => {
-      if (progressTimerRef.current) clearInterval(progressTimerRef.current);
-    };
-  }, [data]);
-
-  // ---------------------------------------------------------------------------
-  // Render
-  // ---------------------------------------------------------------------------
+  const { data, loading, error, interpolatedProgress } = useSpotifyNowPlaying();
 
   return (
     <div className="rounded-xl border border-[#E5D7C6] bg-[#FFFFFF] p-5 sm:p-6">
@@ -376,13 +309,10 @@ export function SpotifyNowPlaying() {
         <span className="text-[12.5px] font-medium tracking-[0.03em] text-[#665448]">
           A little something I&rsquo;m listening to
         </span>
-
-        {/* Live indicator dot — only when actively playing */}
         {data?.status === 'playing' && (
           <motion.span
             initial={{ opacity: 0, scale: 0.5 }}
             animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.5 }}
             className="ml-auto flex items-center gap-1.5"
             aria-label="Currently playing"
           >
@@ -390,7 +320,7 @@ export function SpotifyNowPlaying() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#1DB954] opacity-60" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-[#1DB954]" />
             </span>
-            <span className="text-[11px] font-medium text-[#1DB954] tracking-[0.04em]">
+            <span className="text-[11px] font-medium tracking-[0.04em] text-[#1DB954]">
               LIVE
             </span>
           </motion.span>
@@ -436,9 +366,7 @@ export function SpotifyNowPlaying() {
             key={data.track.id}
             track={data.track}
             status={data.status}
-            interpolatedProgressMs={
-              data.status === 'playing' ? interpolatedProgress : 0
-            }
+            interpolatedProgressMs={data.status === 'playing' ? interpolatedProgress : 0}
           />
         ) : null}
       </AnimatePresence>
