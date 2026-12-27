@@ -5,12 +5,13 @@
  * Generates a CSRF state token, stores it in a secure HttpOnly cookie,
  * then redirects the browser to Spotify's authorization page.
  *
- * Protected by a secret query parameter so only the portfolio owner can
- * trigger the OAuth flow. Set SPOTIFY_ADMIN_SECRET in your environment
- * variables and pass it as ?secret=... when visiting this route.
+ * Protected by SPOTIFY_ADMIN_SECRET. Only requests that supply the correct
+ * ?secret= query parameter can start the flow. Everyone else gets 404.
  *
- * Returns 401 for any request that omits or supplies the wrong secret.
- * The check uses a constant-time comparison to prevent timing attacks.
+ * The cookie value is "state|hmac" where hmac is a SHA-256 signature of
+ * the state string keyed with SPOTIFY_ADMIN_SECRET. The callback route
+ * re-derives the hmac and compares it before touching any tokens, so the
+ * callback is protected even though Spotify controls the redirect URL.
  */
 
 import { type NextRequest, NextResponse } from 'next/server';
@@ -26,6 +27,22 @@ function safeEqual(a: string, b: string): boolean {
     result |= a.charCodeAt(i) ^ b.charCodeAt(i);
   }
   return result === 0;
+}
+
+/** HMAC-SHA256 of `message` keyed with `secret`, returned as a hex string */
+async function hmacHex(secret: string, message: string): Promise<string> {
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey(
+    'raw',
+    enc.encode(secret),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign']
+  );
+  const sig = await crypto.subtle.sign('HMAC', key, enc.encode(message));
+  return Array.from(new Uint8Array(sig))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
 }
 
 export async function GET(request: NextRequest): Promise<NextResponse> {
@@ -45,16 +62,19 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
 
   try {
     const state = generateOAuthState();
-    const authUrl = buildAuthorizationUrl(state);
+    const mac = await hmacHex(adminSecret, state);
 
+    // Cookie value: "<state>|<hmac>" — the callback splits on "|" to verify
+    const cookieValue = `${state}|${mac}`;
+
+    const authUrl = buildAuthorizationUrl(state);
     const response = NextResponse.redirect(authUrl);
 
-    // Store the state in a secure HttpOnly SameSite cookie for CSRF validation
-    response.cookies.set('spotify_oauth_state', state, {
+    response.cookies.set('spotify_oauth_state', cookieValue, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'lax',
-      maxAge: 60 * 10, // 10 minutes — enough time to complete the OAuth flow
+      maxAge: 60 * 10, // 10 minutes
       path: '/',
     });
 
