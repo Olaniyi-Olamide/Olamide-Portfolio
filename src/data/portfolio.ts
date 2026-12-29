@@ -18,7 +18,7 @@ export const PROFILE = {
   fullName: 'Olaniyi Olamide',
   initials: 'OA',
   roleLabel: 'Frontend Developer',
-  heroHeadline: 'Building thoughtful digital experiences.',
+  heroHeadline: 'I build. I break. I make things better.',
   heroIntro:
     "I'm a Frontend Developer passionate about building modern, responsive and user-friendly web applications. I enjoy turning ideas and designs into functional digital experiences using modern web technologies.",
   footerDescriptor: 'Frontend Developer building thoughtful digital experiences.',
