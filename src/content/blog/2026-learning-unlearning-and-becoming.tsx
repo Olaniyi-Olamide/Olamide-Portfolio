@@ -178,7 +178,7 @@ export const article2026Review: Article = {
       <p>
         I also listened to more music than ever, watched a couple of series and spent quite a bit
         of time enjoying football. Watching Barça was its own experience, as usual. Some happiness,
-        some unnecessary stress. Nothing new there. Lmao!
+        some unnecessary stress. Nothing new there. Lmao! And watching Spain lift the World Cup on my birthday with so many Barça players in the squad was a pretty fantastic birthday gift. 
       </p>
 
       <p>
