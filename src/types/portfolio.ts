@@ -18,6 +18,8 @@ export interface FactualHighlight {
   label: string;
   value: string;
   detail: string;
+  valueLinkText?: string;
+  valueLinkUrl?: string;
 }
 
 export interface ProjectItem {
