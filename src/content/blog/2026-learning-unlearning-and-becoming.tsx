@@ -5,7 +5,7 @@ export const article2026Review: Article = {
   title: '2026: Learning, Unlearning and Becoming.',
   excerpt:
     'A reflection on a year of learning, taking responsibility, personal growth, professional experiences, friendships, unexpected moments and figuring out who I am beyond the things I do.',
-  publishedAt: '2026-12-31',
+  publishedAt: '2026-12-30',
   category: 'Personal',
   tags: ['Reflections', 'Year in Review', 'Growth', '2026'],
   readingTime: '12 min read',
