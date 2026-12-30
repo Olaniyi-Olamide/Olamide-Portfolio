@@ -71,12 +71,3 @@ export function getActiveCategories(): BlogCategory[] {
   const unique = new Set(published.map((a) => a.category));
   return Array.from(unique) as BlogCategory[];
 }
-
-export const ALL_CATEGORIES: BlogCategory[] = [
-  'Personal',
-  'Reflections',
-  'Career',
-  'Technology',
-  'Learning',
-  'Life',
-];

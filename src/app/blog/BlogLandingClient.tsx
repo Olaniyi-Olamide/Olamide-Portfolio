@@ -16,14 +16,12 @@ interface BlogLandingClientProps {
   featured: ArticleMeta | null;
   listing: ArticleMeta[];
   activeCategories: BlogCategory[];
-  allCategories: BlogCategory[];
 }
 
 export function BlogLandingClient({
   featured,
   listing,
   activeCategories,
-  allCategories,
 }: BlogLandingClientProps) {
   const [selectedCategory, setSelectedCategory] = useState<BlogCategory | null>(null);
 
@@ -95,20 +93,21 @@ export function BlogLandingClient({
           >
             <div className="mx-auto max-w-[1200px]">
 
-              {/* Category filter */}
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.2, ease: EASE_SETTLE }}
-                className="mb-10"
-              >
-                <CategoryFilter
-                  categories={allCategories}
-                  activeCategories={activeCategories}
-                  selected={selectedCategory}
-                  onChange={setSelectedCategory}
-                />
-              </motion.div>
+              {activeCategories.length > 1 ? (
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.45, delay: 0.2, ease: EASE_SETTLE }}
+                  className="mb-10"
+                >
+                  <CategoryFilter
+                    categories={activeCategories}
+                    activeCategories={activeCategories}
+                    selected={selectedCategory}
+                    onChange={setSelectedCategory}
+                  />
+                </motion.div>
+              ) : null}
 
               <AnimatePresence mode="wait">
                 {!hasAnyResults ? (

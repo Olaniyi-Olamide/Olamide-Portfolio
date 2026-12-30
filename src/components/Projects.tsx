@@ -220,7 +220,7 @@ export function Projects({ onSelectProject }: ProjectsProps) {
                       {project.title}
                     </button>
                   </h3>
-                  <p className="mt-3 line-clamp-2 max-w-[60ch] text-[15.5px] leading-[1.68] text-[#665448]">
+                  <p className="mt-3 max-w-[60ch] text-[15.5px] leading-[1.68] text-[#665448]">
                     {project.summary}
                   </p>
 

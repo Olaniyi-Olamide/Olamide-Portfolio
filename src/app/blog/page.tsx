@@ -1,11 +1,9 @@
 import type { Metadata } from 'next';
 import { BlogLandingClient } from './BlogLandingClient';
 import {
-  getPublishedArticles,
   getFeaturedArticle,
   getListingArticles,
   getActiveCategories,
-  ALL_CATEGORIES,
 } from '../../data/blog';
 
 export const metadata: Metadata = {
@@ -39,7 +37,6 @@ export default function BlogPage() {
       featured={featured}
       listing={listing}
       activeCategories={activeCategories}
-      allCategories={ALL_CATEGORIES}
     />
   );
 }
