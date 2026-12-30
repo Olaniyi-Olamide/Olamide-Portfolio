@@ -14,7 +14,9 @@ export const article2026Review: Article = {
 
   content: () => (
     <>
-      <p>So, 2026.</p>
+      <p>
+        <span className="font-script-accent text-[2rem] sm:text-[2.4rem]">So, 2026.</span>
+      </p>
 
       <p>
         I've been trying to figure out how to put this year into words, and I think the best way
@@ -256,7 +258,11 @@ export const article2026Review: Article = {
         pressure I've put on myself.
       </p>
 
-      <p>Thank you, 2026. It's been a good one.</p>
+      <p>
+        <span className="font-script-accent text-[2rem] sm:text-[2.4rem]">
+          Thank you, 2026. It&apos;s been a good one.
+        </span>
+      </p>
     </>
   ),
 };
