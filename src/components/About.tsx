@@ -40,7 +40,22 @@ export function About() {
                 key={index}
                 className="max-w-[65ch] text-[16px] leading-[1.75] text-[#665448] sm:text-[16.5px]"
               >
-                {paragraph}
+                {'text' in paragraph ? (
+                  paragraph.text
+                ) : (
+                  <>
+                    {paragraph.beforeLink}
+                    <a
+                      href={paragraph.linkUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-[#795033] underline decoration-[#BDA484] underline-offset-4 transition-colors hover:text-[#302016] hover:decoration-[#795033]"
+                    >
+                      {paragraph.linkText}
+                    </a>
+                    {paragraph.afterLink}
+                  </>
+                )}
               </p>
             ))}
 
@@ -78,7 +93,21 @@ export function About() {
                     {item.label}
                   </p>
                   <p className="mt-2 font-[family-name:var(--font-heading)] text-[1.25rem] font-semibold leading-[1.3] text-[#302016]">
-                    {item.value}
+                    {item.valueLinkText && item.valueLinkUrl ? (
+                      <>
+                        {item.value.replace(item.valueLinkText, '')}
+                        <a
+                          href={item.valueLinkUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="underline decoration-[#BDA484] underline-offset-4 transition-colors hover:text-[#795033] hover:decoration-[#795033]"
+                        >
+                          {item.valueLinkText}
+                        </a>
+                      </>
+                    ) : (
+                      item.value
+                    )}
                   </p>
                   <p className="mt-1 text-[15px] text-[#665448]">{item.detail}</p>
                 </motion.div>

@@ -4,6 +4,7 @@ import { MotionConfig } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { About } from './About';
 import { BeyondTheCode } from './BeyondTheCode';
+import { BlogPreview } from './BlogPreview';
 import { Contact } from './Contact';
 import { Experience } from './Experience';
 import { Footer } from './Footer';
@@ -67,6 +68,7 @@ export function PortfolioApp() {
           <Skills />
           <Experience />
           <BeyondTheCode />
+          <BlogPreview />
           <Contact />
         </main>
 

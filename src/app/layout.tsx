@@ -4,20 +4,20 @@ import './globals.css';
 export const metadata: Metadata = {
   title: 'Olaniyi Olamide | Frontend Developer',
   description:
-    'Frontend Developer and Computer Science student at the University of Ilorin crafting responsive, clean, and user-friendly web interfaces.',
+    'Frontend Developer and Computer Science student crafting responsive, clean, and user-friendly web interfaces.',
   authors: [{ name: 'Olaniyi Olamide' }],
   openGraph: {
     type: 'website',
     siteName: 'Olaniyi Olamide',
     title: 'Olaniyi Olamide | Frontend Developer',
     description:
-      'Frontend Developer and Computer Science student at the University of Ilorin crafting responsive, clean, and user-friendly web interfaces.',
+      'Frontend Developer and Computer Science student crafting responsive, clean, and user-friendly web interfaces.',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Olaniyi Olamide | Frontend Developer',
     description:
-      'Frontend Developer and Computer Science student at the University of Ilorin crafting responsive, clean, and user-friendly web interfaces.',
+      'Frontend Developer and Computer Science student at the crafting responsive, clean, and user-friendly web interfaces.',
   },
 };
 
