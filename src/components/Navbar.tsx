@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
+import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { NAV_ITEMS, PROFILE } from '../data/portfolio';
 import { EASE_SETTLE } from '../lib/motion';
@@ -85,6 +86,13 @@ export function Navbar({ activeSection }: NavbarProps) {
               </a>
             );
           })}
+          {/* Blog — separate route link */}
+          <Link
+            href="/blog"
+            className="relative py-2 text-[14.5px] font-medium whitespace-nowrap shrink-0 transition-colors duration-200 text-[#665448] hover:text-[#302016]"
+          >
+            Blog
+          </Link>
         </nav>
 
         {/* Zone 3: Primary CTA + Mobile menu toggle */}
@@ -141,6 +149,15 @@ export function Navbar({ activeSection }: NavbarProps) {
                   </a>
                 );
               })}
+
+              {/* Blog — separate route */}
+              <Link
+                href="/blog"
+                onClick={handleLinkClick}
+                className="flex min-h-[46px] items-center justify-between border-b border-[#E5D7C6]/70 text-[15.5px] font-medium transition-colors duration-150 text-[#302016] hover:text-[#795033]"
+              >
+                <span>Blog</span>
+              </Link>
 
               <div className="pt-5">
                 <ActionLink

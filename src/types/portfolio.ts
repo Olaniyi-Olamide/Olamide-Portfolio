@@ -64,10 +64,11 @@ export interface PrincipleItem {
   description: string;
 }
 
-/** Strict union of the 5 curated phrases rendered in Allura */
+/** Strict union of the curated phrases rendered in Allura */
 export type ScriptPhrase =
   | "Hello, I'm Olamide."
   | 'Beyond the code.'
   | 'Selected work.'
   | 'My journey.'
-  | "Let's create something meaningful.";
+  | "Let's create something meaningful."
+  | 'Things I think about.';
