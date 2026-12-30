@@ -43,7 +43,7 @@ export function BlogPreview() {
               A few things I&apos;ve written.
             </h2>
             <p className="mt-4 max-w-[52ch] text-[15.5px] sm:text-[16.5px] leading-[1.65] text-[#665448]">
-              Thoughts, experiences and the occasional reflection — things I wanted
+              Thoughts, experiences and the occasional reflection. Things I wanted
               to put into words.
             </p>
           </div>

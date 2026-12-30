@@ -75,16 +75,6 @@ export function BlogLandingClient({
                 <ScriptAccent phrase="Things I think about." size="section" className="mb-1" />
               </motion.div>
 
-              <motion.h1
-                id="blog-intro-heading"
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 0.1, ease: EASE_SETTLE }}
-                className="mt-2 text-[2.1rem] sm:text-[2.6rem] lg:text-[3rem] font-semibold leading-[1.15] tracking-[-0.028em] text-[#302016] max-w-[22ch]"
-              >
-                Things I&apos;ve been thinking about.
-              </motion.h1>
-
               <motion.p
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -93,7 +83,7 @@ export function BlogLandingClient({
               >
                 A little corner of the internet where I share thoughts, experiences, things
                 I&apos;ve learned and the occasional random observation. No particular schedule,
-                no particular agenda — just writing.
+                no particular agenda. Just writing.
               </motion.p>
             </div>
           </section>
